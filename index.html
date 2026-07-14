@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Government &amp; Real Estate — The Power of Eminent Domain | FIRE 378</title>
+<style>
+/* ============ PURPLE THEME — #A32CC4 ============ */
+:root{
+  --purple:#A32CC4;
+  --purple-bright:#C147E0;
+  --purple-light:#D98FF0;
+  --lavender:#E9C6F5;
+  --purple-deep:#6A1B87;
+  --purple-deeper:#43095E;
+  --ink:#140A1E;
+  --ink2:#1E1030;
+  --ink3:#2A1440;
+  --panel:rgba(163,44,196,0.10);
+  --panel2:rgba(163,44,196,0.17);
+  --panel3:rgba(163,44,196,0.24);
+  --line:rgba(217,143,240,0.30);
+  --line2:rgba(217,143,240,0.55);
+  --text:#F5ECFB;
+  --dim:#CBB4DD;
+  --dim2:#9C82B4;
+  --good:#54E39B;
+  --good-bg:rgba(84,227,155,0.14);
+  --bad:#FF7A96;
+  --bad-bg:rgba(255,122,150,0.14);
+  --warn:#FBC65A;
+  --warn-bg:rgba(251,198,90,0.14);
+  --gold:#F0C674;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#0B0512;font-family:var(--sans)}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1200px 700px at 78% -10%,#3a0f52 0%,rgba(58,15,82,0) 55%),
+             radial-gradient(1000px 800px at -8% 110%,#4a0e63 0%,rgba(74,14,99,0) 50%),
+             linear-gradient(160deg,#140A1E 0%,#1a0d29 55%,#0f0719 100%);
+  overflow:hidden}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center}
+
+/* ---- slide base ---- */
+.slide{position:absolute;inset:0;padding:64px 80px;opacity:0;visibility:hidden;
+  transform:translateY(14px) scale(0.995);transition:opacity .5s ease,transform .5s ease,visibility .5s;
+  display:flex;flex-direction:column;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(700px 420px at 90% 8%,rgba(163,44,196,0.10),transparent 60%)}
+
+/* subtle framing accents */
+.corner{position:absolute;width:52px;height:52px;pointer-events:none;opacity:.7}
+.corner.tl{top:26px;left:30px;border-top:2px solid var(--line2);border-left:2px solid var(--line2)}
+.corner.br{bottom:26px;right:30px;border-bottom:2px solid var(--line2);border-right:2px solid var(--line2)}
+
+/* ---- typography ---- */
+.kicker{font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--purple-light);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.kicker::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--purple),var(--purple-light))}
+.headline{font-family:var(--serif);font-weight:700;color:var(--text);line-height:1.06;letter-spacing:-.5px}
+.h-xl{font-size:74px}
+.h-lg{font-size:52px}
+.h-md{font-size:40px}
+.h-sm{font-size:30px}
+.accent{color:var(--purple-light)}
+.accent2{color:var(--purple-bright)}
+.subhead{font-family:var(--sans);font-size:20px;color:var(--dim);line-height:1.5;font-weight:400}
+.lead{font-family:var(--sans);font-size:21px;color:var(--text);line-height:1.6;font-weight:400}
+.body{font-family:var(--sans);font-size:17.5px;color:var(--dim);line-height:1.62}
+.small{font-size:14px;color:var(--dim2)}
+.tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);color:var(--purple-light);
+  font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+
+/* ---- layout helpers ---- */
+.spread{flex:1;display:flex;gap:44px;align-items:center}
+.col{flex:1;min-width:0}
+.stack>*+*{margin-top:16px}
+.center{align-items:center;text-align:center;justify-content:center}
+.mt-s{margin-top:10px}.mt-m{margin-top:20px}.mt-l{margin-top:32px}
+
+/* ---- cards & grids ---- */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:16px;padding:22px 24px;position:relative;overflow:hidden}
+.card .ico{font-size:26px;margin-bottom:10px;display:block}
+.card h4{font-family:var(--serif);font-size:20px;color:var(--text);margin-bottom:8px}
+.card p{font-size:15px;color:var(--dim);line-height:1.55}
+.card.hi{border-color:var(--line2);background:linear-gradient(160deg,var(--panel3),var(--panel2))}
+.card .num{position:absolute;top:-10px;right:6px;font-family:var(--serif);font-size:68px;
+  font-weight:700;color:rgba(217,143,240,0.10);line-height:1}
+
+.stat{font-family:var(--serif);font-weight:700;color:var(--purple-light);font-size:46px;line-height:1}
+.statlabel{font-size:14px;color:var(--dim);margin-top:6px;letter-spacing:.02em}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:10px}
+.pill{background:var(--panel2);border:1px solid var(--line);border-radius:22px;padding:8px 16px;
+  font-size:14.5px;color:var(--lavender);font-weight:600}
+
+.quote{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--text);line-height:1.45;
+  border-left:3px solid var(--purple);padding-left:24px}
+.quote .by{display:block;font-style:normal;font-size:15px;color:var(--dim2);margin-top:14px;letter-spacing:.04em}
+
+/* two-column compare */
+.versus{display:grid;grid-template-columns:1fr 64px 1fr;gap:0;align-items:stretch;flex:1}
+.side{border-radius:16px;padding:26px 28px}
+.side.pro{background:var(--good-bg);border:1px solid rgba(84,227,155,0.4)}
+.side.con{background:var(--bad-bg);border:1px solid rgba(255,122,150,0.4)}
+.side h3{font-family:var(--serif);font-size:24px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.side.pro h3{color:var(--good)}.side.con h3{color:var(--bad)}
+.side ul{list-style:none}
+.side li{font-size:15.5px;color:var(--text);line-height:1.5;padding:9px 0 9px 26px;position:relative;
+  border-bottom:1px solid rgba(255,255,255,0.06)}
+.side li:last-child{border-bottom:none}
+.side.pro li::before{content:"+";position:absolute;left:0;color:var(--good);font-weight:800}
+.side.con li::before{content:"–";position:absolute;left:0;color:var(--bad);font-weight:800}
+.vs-badge{align-self:center;justify-self:center;font-family:var(--serif);font-style:italic;
+  font-size:22px;color:var(--purple-light);background:var(--ink2);border:1px solid var(--line2);
+  width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+/* ---- checklists ---- */
+.check{list-style:none}
+.check li{font-size:17px;color:var(--text);line-height:1.5;padding:12px 0 12px 40px;position:relative;
+  border-bottom:1px solid var(--line)}
+.check li::before{content:"✓";position:absolute;left:6px;top:11px;width:24px;height:24px;
+  background:var(--panel3);border:1px solid var(--line2);border-radius:50%;color:var(--purple-light);
+  font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+
+/* ---- references ---- */
+.refs{list-style:none}
+.refs li{font-size:15.5px;color:var(--dim);line-height:1.5;padding:14px 0 14px 40px;position:relative;
+  border-bottom:1px solid var(--line)}
+.refs li .rn{position:absolute;left:0;top:12px;font-family:var(--serif);font-weight:700;
+  color:var(--purple-light);font-size:18px}
+.refs em{color:var(--lavender);font-style:italic}
+
+/* ---- section divider slide ---- */
+.divider{align-items:flex-start;justify-content:center}
+.divider .bignum{font-family:var(--serif);font-size:150px;font-weight:700;
+  color:rgba(217,143,240,0.14);line-height:1;position:absolute;top:40px;right:70px}
+
+/* ============ NAV / CHROME ============ */
+#topbar{position:absolute;top:0;left:0;height:5px;width:100%;background:rgba(217,143,240,0.12);z-index:40}
+#topfill{height:100%;width:0;background:linear-gradient(90deg,var(--purple-deep),var(--purple),var(--purple-light));
+  transition:width .45s ease;box-shadow:0 0 14px rgba(193,71,224,0.7)}
+#chrome{position:absolute;left:0;bottom:0;width:100%;height:46px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 26px;z-index:40;
+  background:linear-gradient(0deg,rgba(10,4,18,0.72),transparent)}
+.brandmark{font-family:var(--serif);font-size:14px;color:var(--dim);letter-spacing:.06em}
+.brandmark b{color:var(--purple-light)}
+.navctl{display:flex;align-items:center;gap:12px}
+.navbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--panel2);
+  color:var(--purple-light);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:.2s;user-select:none}
+.navbtn:hover{background:var(--purple);color:#fff;border-color:var(--purple);transform:translateY(-1px)}
+.counter{font-family:var(--sans);font-size:13px;color:var(--dim);min-width:64px;text-align:center;letter-spacing:.08em}
+.counter b{color:var(--purple-light);font-size:15px}
+
+/* interactive badge */
+.livebadge{position:absolute;top:30px;right:34px;z-index:20;display:inline-flex;align-items:center;gap:8px;
+  background:var(--panel3);border:1px solid var(--line2);color:var(--purple-light);
+  font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:22px}
+.livebadge .dot{width:8px;height:8px;border-radius:50%;background:var(--good);
+  box-shadow:0 0 0 0 rgba(84,227,155,0.7);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(84,227,155,0.6)}70%{box-shadow:0 0 0 9px rgba(84,227,155,0)}100%{box-shadow:0 0 0 0 rgba(84,227,155,0)}}
+
+/* ============ SHARED TOOL / DEVICE FRAME ============ */
+.tool{background:linear-gradient(165deg,rgba(30,16,48,0.96),rgba(20,10,30,0.98));
+  border:1px solid var(--line2);border-radius:18px;box-shadow:0 22px 60px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.04);
+  overflow:hidden;display:flex;flex-direction:column}
+.tool-bar{display:flex;align-items:center;gap:9px;padding:12px 18px;border-bottom:1px solid var(--line);
+  background:rgba(163,44,196,0.10)}
+.tool-bar .dots{display:flex;gap:6px}
+.tool-bar .dots i{width:10px;height:10px;border-radius:50%;display:block}
+.tool-bar .dots i:nth-child(1){background:#ff5f57}.tool-bar .dots i:nth-child(2){background:#febc2e}
+.tool-bar .dots i:nth-child(3){background:#28c840}
+.tool-bar .tt{font-size:13px;font-weight:700;color:var(--lavender);letter-spacing:.05em;margin-left:6px}
+.tool-bar .badge{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--purple-light);
+  background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:4px 10px;text-transform:uppercase}
+.tool-body{padding:20px 24px;flex:1;display:flex;flex-direction:column;min-height:0}
+.hint{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--purple-light);
+  background:var(--panel);border:1px dashed var(--line2);border-radius:10px;padding:8px 12px;margin-bottom:14px}
+.hint .pt{font-size:15px}
+
+/* generic UI atoms for tools */
+.btn{font-family:var(--sans);font-size:14px;font-weight:700;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,var(--purple-bright),var(--purple));border:none;border-radius:10px;
+  padding:11px 18px;transition:.18s;letter-spacing:.02em;box-shadow:0 6px 16px rgba(163,44,196,0.35)}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--purple-light);box-shadow:none}
+.btn.ghost:hover{background:var(--panel2)}
+.btn.sm{padding:8px 13px;font-size:12.5px}
+.opt{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--lavender);cursor:pointer;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;transition:.16s;text-align:left}
+.opt:hover{border-color:var(--line2);background:var(--panel2)}
+.opt.on{background:var(--purple);color:#fff;border-color:var(--purple);box-shadow:0 4px 14px rgba(163,44,196,0.4)}
+.opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;
+  background:linear-gradient(90deg,var(--purple) 0%,var(--purple) 50%,rgba(217,143,240,0.18) 50%);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
+  background:#fff;border:3px solid var(--purple);cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.4),0 0 0 4px rgba(163,44,196,0.25)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--purple);cursor:pointer}
+
+.field{margin-bottom:14px}
+.field .flabel{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.field .flabel span{font-size:13.5px;color:var(--dim);font-weight:600}
+.field .flabel b{font-size:15px;color:var(--purple-light);font-family:var(--serif)}
+
+.meter{height:14px;border-radius:10px;background:rgba(217,143,240,0.14);overflow:hidden;position:relative}
+.meter i{display:block;height:100%;border-radius:10px;transition:width .35s ease;
+  background:linear-gradient(90deg,var(--purple-deep),var(--purple-bright))}
+.meter.good i{background:linear-gradient(90deg,#1f9d61,var(--good))}
+.meter.bad i{background:linear-gradient(90deg,#c0364e,var(--bad))}
+.meter.warn i{background:linear-gradient(90deg,#c9962f,var(--warn))}
+
+.verdict{border-radius:12px;padding:14px 18px;font-size:15px;line-height:1.5;border:1px solid var(--line2);
+  background:var(--panel2);color:var(--text)}
+.verdict.pass{background:var(--good-bg);border-color:var(--good);color:#daffe9}
+.verdict.fail{background:var(--bad-bg);border-color:var(--bad);color:#ffe1e8}
+.verdict.mid{background:var(--warn-bg);border-color:var(--warn);color:#fff1d6}
+.verdict b{font-family:var(--serif)}
+.vtitle{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:9px}
+
+/* toggle switch */
+.tog{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.tog button{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--dim);cursor:pointer;
+  background:transparent;border:none;border-radius:9px;padding:8px 16px;transition:.16s}
+.tog button.on{color:#fff}
+.tog.yes button.on{background:var(--good);color:#06301c}
+.tog.no button.on{background:var(--bad);color:#3a0812}
+.tog.neutral button.on{background:var(--purple);color:#fff}
+
+/* fade/scale util for reveals */
+.pop{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.fade{animation:fade .4s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="deck">
+    <div id="topbar"><div id="topfill"></div></div>
+
+<!-- ===== SLIDE 1 · TITLE ===== -->
+<section class="slide center" data-title="Title">
+  <span class="corner tl"></span><span class="corner br"></span>
+  <div style="text-align:center">
+    <div class="tag" style="margin-bottom:26px">FIRE 378 · Real Estate · Live Demo Presentation</div>
+    <h1 class="headline h-xl">Government &amp; Real&nbsp;Estate</h1>
+    <h2 class="headline h-lg accent" style="margin-top:6px">The Power of Eminent Domain</h2>
+    <p class="subhead" style="max-width:760px;margin:22px auto 0">When may the government take private land for public use — and is that power a force for the public good, or a threat to it?</p>
+    <div style="width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--purple),transparent);margin:34px auto 26px"></div>
+    <p class="lead" style="font-family:var(--serif)"><b>Naomie Bambara</b></p>
+    <p class="body" style="margin-top:4px">St. Cloud State University &nbsp;·&nbsp; February 2, 2023</p>
+    <p class="small" style="margin-top:22px;color:var(--purple-light)">▸ Use ← → arrows or the buttons below · 10 hands‑on tools inside — no coding needed</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 2 · AGENDA ===== -->
+<section class="slide" data-title="Agenda">
+  <span class="corner tl"></span><span class="corner br"></span>
+  <div class="kicker">The Roadmap</div>
+  <h2 class="headline h-lg">What we'll explore</h2>
+  <div class="spread" style="flex:1">
+    <div class="col grid g2" style="align-content:center">
+      <div class="card"><span class="num">1</span><span class="ico">🏛️</span><h4>The Government's Role</h4><p>Why the state regulates the economy — and the real estate sector in particular.</p></div>
+      <div class="card"><span class="num">2</span><span class="ico">📜</span><h4>What Eminent Domain Is</h4><p>The Fifth Amendment, public use, and the two constitutional requirements.</p></div>
+      <div class="card"><span class="num">3</span><span class="ico">⚖️</span><h4>Both Sides of the Debate</h4><p>The case for taking land vs. the case for protecting private property.</p></div>
+      <div class="card"><span class="num">4</span><span class="ico">🏘️</span><h4><i>Kelo v. New London</i></h4><p>The landmark 2005 Supreme Court case at the heart of this memo.</p></div>
+      <div class="card"><span class="num">5</span><span class="ico">🚧</span><h4>When It Goes Wrong</h4><p>The border wall and the Keystone XL pipeline as contested takings.</p></div>
+      <div class="card"><span class="num">6</span><span class="ico">✅</span><h4>The Verdict</h4><p>Good or bad? A judgment grounded in the greater good.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 3 · BIG QUESTION ===== -->
+<section class="slide center" data-title="The Big Question">
+  <span class="corner tl"></span><span class="corner br"></span>
+  <div style="text-align:center;max-width:900px">
+    <div class="kicker" style="justify-content:center">The Central Question</div>
+    <h2 class="headline h-lg" style="line-height:1.12">What is the government's involvement in real estate —<br><span class="accent">and is it good or bad?</span></h2>
+    <p class="lead" style="margin-top:26px">There is <i>no</i> right or wrong answer. In this presentation we lay out <b class="accent2">both sides</b> before reaching a judgment — exactly as the assignment asks.</p>
+    <div class="pill-row" style="justify-content:center;margin-top:30px">
+      <span class="pill">🔎 Fair to both perspectives</span>
+      <span class="pill">📚 Grounded in 3 sources</span>
+      <span class="pill">🎮 Explored through interactive tools</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 4 · HOW TO USE ===== -->
+<section class="slide" data-title="How to Use This Deck">
+  <span class="corner tl"></span><span class="corner br"></span>
+  <div class="kicker">Before We Begin</div>
+  <h2 class="headline h-lg">This deck is <span class="accent">interactive</span> — and built for everyone</h2>
+  <p class="subhead" style="margin-top:10px;max-width:820px">You'll find <b>10 hands‑on tools</b> throughout. There is <b>nothing to install and no code to write</b> — just click, drag, and explore. If you've never coded a day in your life, you'll be perfectly at home.</p>
+  <div class="grid g3" style="margin-top:26px">
+    <div class="card hi"><span class="ico">🖱️</span><h4>Click &amp; Drag</h4><p>Tap buttons and slide the controls. Everything updates live, right on the slide.</p></div>
+    <div class="card hi"><span class="ico">🔬</span><h4>See the Idea</h4><p>Each tool turns a concept from the memo into something you can <i>see</i> and <i>play with</i>.</p></div>
+    <div class="card hi"><span class="ico">↔️</span><h4>Move Freely</h4><p>Use the ← → arrow keys or the round buttons at the bottom to navigate slides.</p></div>
+  </div>
+  <div class="hint" style="margin-top:24px"><span class="pt">💡</span> Look for the glowing <b style="color:var(--good)">● LIVE TOOL</b> badge in the top‑right corner — that's your signal to jump in and try something.</div>
+</section>
+
+<!-- ===== SLIDE 5 · INTRO: WHY GOVERNMENT ===== -->
+<section class="slide" data-title="Why Government Matters">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker">Introduction · The Role of Government</div>
+  <div class="spread">
+    <div class="col stack">
+      <h2 class="headline h-lg">An essential engine of the economy</h2>
+      <p class="lead">The government delivers resources that <b class="accent2">no other entity has the capacity to provide</b> — and it regulates everyday activity so that it stays inside the law.</p>
+      <p class="body">When an issue affects the community, the government can step in with <b>strategic interventions</b>. In real estate, that can mean regulating rents, shaping housing prices, and steering how land is used — all to improve <i>fairness</i> across the community.</p>
+    </div>
+    <div class="col grid" style="gap:16px">
+      <div class="card"><span class="ico">📦</span><h4>Provides</h4><p>Delivers resources and public goods the private market can't supply alone.</p></div>
+      <div class="card"><span class="ico">📐</span><h4>Regulates</h4><p>Keeps activity within legal frameworks so operations stay fair and lawful.</p></div>
+      <div class="card"><span class="ico">🎯</span><h4>Intervenes</h4><p>Responds to pressing community issues with targeted policy — including in housing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 6 · GOVERNMENT IN REAL ESTATE ===== -->
+<section class="slide" data-title="Government in Real Estate">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker">Introduction · The Real Estate Sector</div>
+  <h2 class="headline h-lg">Real estate sits at the core of the economy</h2>
+  <p class="subhead" style="margin-top:8px;max-width:860px">It defines some of the most important issues a community faces — above all, <b class="accent">housing</b>. Both public and private developers work to deliver solutions that meet what people actually need.</p>
+  <div class="spread" style="margin-top:18px">
+    <div class="col card hi" style="height:auto">
+      <span class="ico" style="font-size:30px">🏢</span>
+      <h4 style="font-size:22px">Private developers &amp; owners</h4>
+      <p style="font-size:16px">Individuals and businesses acquire land for their own private use, building value and meeting demand in the market.</p>
+    </div>
+    <div class="col card hi" style="height:auto;border-color:var(--line2)">
+      <span class="ico" style="font-size:30px">🏛️</span>
+      <h4 style="font-size:22px">The public interest</h4>
+      <p style="font-size:16px">Sometimes the government takes private land <b>for public use</b> — to build the interventions that best serve the whole community from an economic standpoint.</p>
+    </div>
+  </div>
+  <div class="hint" style="margin-top:22px;border-style:solid"><span class="pt">➡️</span> That tension — <b>private ownership</b> vs. <b>public use</b> — is exactly where <b class="accent2">eminent domain</b> lives.</div>
+</section>
+
+<!-- ===== SLIDE 7 · PRIVATE VS PUBLIC ===== -->
+<section class="slide center" data-title="Private Land vs Public Use">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div style="width:100%;max-width:1000px;margin:0 auto;text-align:center">
+    <div class="kicker" style="justify-content:center">The Core Tension</div>
+    <h2 class="headline h-lg">One piece of land, two claims on it</h2>
+    <div class="versus" style="flex:none;margin-top:30px">
+      <div class="side" style="background:var(--panel2);border:1px solid var(--line2)">
+        <h3 style="color:var(--purple-light);justify-content:center">🔑 Private Right</h3>
+        <p class="body" style="color:var(--text);text-align:center">An owner's land is theirs to keep, use, and profit from. Property rights are a cornerstone of a free economy.</p>
+      </div>
+      <div class="vs-badge">vs</div>
+      <div class="side" style="background:var(--panel2);border:1px solid var(--line2)">
+        <h3 style="color:var(--purple-light);justify-content:center">🌍 Public Need</h3>
+        <p class="body" style="color:var(--text);text-align:center">The community may need that land for something greater — roads, redevelopment, jobs, or shared infrastructure.</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:28px">Who wins when these collide? The Constitution provides an answer — <span class="accent">under strict conditions.</span></p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 8 · FOCUS ===== -->
+<section class="slide" data-title="Focus: Eminent Domain">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="spread">
+    <div class="col stack" style="flex:1.15">
+      <div class="kicker">The Focus of This Memo</div>
+      <h2 class="headline h-lg">Eminent&nbsp;Domain</h2>
+      <p class="lead">The government's power to <b class="accent2">take private land and convert it into public resources</b> for the benefit of the larger community.</p>
+      <p class="body">It is used to create resources that best match economic‑growth goals or to respond to pressing community issues — but it is never unlimited. As we'll see, it must clear two constitutional hurdles every time.</p>
+    </div>
+    <div class="col" style="flex:.85">
+      <div class="card hi" style="text-align:center;padding:34px 26px">
+        <div class="stat" style="font-size:64px">2</div>
+        <div class="statlabel" style="font-size:16px;margin-top:10px">requirements the government<br><b class="accent">must</b> satisfy every time</div>
+        <div style="height:1px;background:var(--line);margin:22px 0"></div>
+        <p class="body" style="text-align:left;font-size:15px">✔ &nbsp;The taking must be <b class="accent2">necessary and proper</b></p>
+        <p class="body" style="text-align:left;font-size:15px;margin-top:8px">✔ &nbsp;It must obey the <b class="accent2">Fifth Amendment</b> — just compensation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 9 · DEFINING ===== -->
+<section class="slide" data-title="Defining Eminent Domain">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker">Section 1 · Understanding the Power</div>
+  <div class="spread">
+    <div class="col stack">
+      <h2 class="headline h-lg">A definition, in plain terms</h2>
+      <div class="quote" style="font-size:24px">Eminent domain is the government's authority to take private land and turn it into a public resource — provided it pays a fair price and serves a genuine public purpose.</div>
+      <p class="body">This authority is grounded in the U.S. Constitution and is exercised for economic purposes or to answer pressing community needs. It has shaped highways, parks, schools, and — controversially — private redevelopment.</p>
+    </div>
+    <div class="col grid" style="gap:14px;align-content:center">
+      <div class="card"><span class="ico">📥</span><h4>Take</h4><p>Transfer land from a private owner to public control.</p></div>
+      <div class="card"><span class="ico">🔁</span><h4>Convert</h4><p>Repurpose it into something that benefits the wider community.</p></div>
+      <div class="card"><span class="ico">💵</span><h4>Compensate</h4><p>Pay the owner a just price for the property taken.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 10 · FIFTH AMENDMENT ===== -->
+<section class="slide center" data-title="The Fifth Amendment">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div style="text-align:center;max-width:960px">
+    <div class="kicker" style="justify-content:center">The Constitutional Source</div>
+    <h2 class="headline h-md accent" style="letter-spacing:.04em">THE FIFTH AMENDMENT · THE TAKINGS CLAUSE</h2>
+    <div class="quote" style="font-size:34px;border:none;padding:0;text-align:center;margin-top:28px;line-height:1.35">
+      "…nor shall private property be taken<br>for public use, without just compensation."
+    </div>
+    <div style="width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--purple),transparent);margin:30px auto"></div>
+    <p class="lead">This single sentence both <b class="accent2">empowers</b> the government to take land <i>and</i> <b class="accent2">limits</b> that power. It is the reason eminent domain exists — and the reason it can be challenged.</p>
+    <p class="small" style="margin-top:18px">Source referenced in this memo: LexisNexis (2023) · <i>Kelo v. City of New London</i></p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 11 · TOOL 1: 5TH AMENDMENT HIGHLIGHTER ===== -->
+<section class="slide" data-title="Tool · Takings Clause Explorer">
+  <div class="livebadge"><span class="dot"></span>Live Tool · 01</div>
+  <div class="kicker">Interactive Tool 1 of 10</div>
+  <h2 class="headline h-md">Takings Clause Explorer</h2>
+  <div class="tool" style="flex:1;margin-top:16px">
+    <div class="tool-bar"><div class="dots"><i></i><i></i><i></i></div><span class="tt">The Fifth Amendment, decoded</span><span class="badge">Click a phrase</span></div>
+    <div class="tool-body">
+      <div class="hint"><span class="pt">👆</span> Tap each glowing phrase below to reveal what it means and why it matters.</div>
+      <div id="t1-clause" style="font-family:var(--serif);font-size:30px;line-height:1.7;color:var(--dim);text-align:center;padding:6px 10px 14px">
+        "…nor shall <span class="t1p" data-k="prop">private property</span> <span class="t1p" data-k="take">be taken</span> for <span class="t1p" data-k="use">public use</span>, without <span class="t1p" data-k="comp">just compensation</span>."
+      </div>
+      <div id="t1-exp" class="verdict" style="margin-top:auto"><div class="vtitle">📜 Start exploring</div>Select any highlighted phrase above to see its meaning and how it applied in the memo's case study.</div>
+    </div>
+  </div>
+</section>
+<style>
+.t1p{color:var(--purple-light);cursor:pointer;border-bottom:2px dashed var(--line2);padding:0 3px;
+  border-radius:4px;transition:.18s;position:relative}
+.t1p:hover{background:var(--panel2)}
+.t1p.on{background:var(--purple);color:#fff;border-bottom-color:transparent;box-shadow:0 4px 14px rgba(163,44,196,0.45)}
+</style>
+<script>
+(function(){
+  var data={
+    prop:{t:"🏠 “private property”",b:"<b>What can be taken.</b> Land, homes, and buildings owned by individuals or businesses. In <i>Kelo v. New London</i>, this meant <b>15 privately‑owned properties</b> — including Susette Kelo's home."},
+    take:{t:"✋ “be taken”",b:"<b>The act of taking.</b> The government transfers ownership from private hands to public control — and it can do so <i>even against the owner's wishes</i>. This is the raw power of eminent domain."},
+    use:{t:"🌍 “for public use”",b:"<b>The purpose test.</b> The taking must serve the public. Courts have read this <b>broadly</b> — to include economic redevelopment that creates jobs and tax revenue. That broad reading is the very heart of the Kelo controversy."},
+    comp:{t:"💵 “just compensation”",b:"<b>The price — and the protection.</b> Owners must be paid the fair value of what is taken. This guarantee shields owners from uncompensated loss and is <b>one of the two requirements</b> the government must satisfy."}
+  };
+  var clause=document.getElementById('t1-clause');
+  var exp=document.getElementById('t1-exp');
+  clause.querySelectorAll('.t1p').forEach(function(el){
+    el.addEventListener('click',function(){
+      clause.querySelectorAll('.t1p').forEach(function(x){x.classList.remove('on')});
+      el.classList.add('on');
+      var d=data[el.dataset.k];
+      exp.className='verdict pop';
+      exp.innerHTML='<div class="vtitle">'+d.t+'</div>'+d.b;
+    });
+  });
+})();
+</script>
+
+<!-- ===== SLIDE 12 · TWO REQUIREMENTS ===== -->
+<section class="slide" data-title="The Two Requirements">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker">Section 1 · The Guardrails</div>
+  <h2 class="headline h-lg">The government must clear <span class="accent">two</span> hurdles</h2>
+  <p class="subhead" style="margin-top:8px">Every valid taking has to satisfy <b>both</b> — miss either one, and the taking should fail.</p>
+  <div class="grid g2" style="margin-top:26px;flex:1;align-content:center">
+    <div class="card hi" style="padding:30px">
+      <div class="stat" style="font-size:40px">01</div>
+      <h4 style="font-size:24px;margin-top:8px">Necessary &amp; Proper</h4>
+      <p style="font-size:16px">The taking must genuinely serve a public purpose — it can't be arbitrary or a giveaway. The public benefit has to be real.</p>
+    </div>
+    <div class="card hi" style="padding:30px">
+      <div class="stat" style="font-size:40px">02</div>
+      <h4 style="font-size:24px;margin-top:8px">Just Compensation</h4>
+      <p style="font-size:16px">The taking must comply with the <b>Fifth Amendment</b> — the owner must receive fair payment for the property lost.</p>
+    </div>
+  </div>
+  <div class="hint" style="margin-top:20px;border-style:solid"><span class="pt">⚖️</span> In <i>Kelo</i>, the Supreme Court found the government had <b>passed both tests</b> — which is why the taking was upheld. Test it yourself next.</div>
+</section>
+
+<!-- ===== SLIDE 13 · TOOL 2: TWO-PRONG GATE ===== -->
+<section class="slide" data-title="Tool · The Two-Prong Test">
+  <div class="livebadge"><span class="dot"></span>Live Tool · 02</div>
+  <div class="kicker">Interactive Tool 2 of 10</div>
+  <h2 class="headline h-md">The Two‑Prong Test</h2>
+  <div class="tool" style="flex:1;margin-top:14px">
+    <div class="tool-bar"><div class="dots"><i></i><i></i><i></i></div><span class="tt">Can this taking pass through both gates?</span><span class="badge">Flip the switches</span></div>
+    <div class="tool-body">
+      <div class="hint"><span class="pt">🎛️</span> Answer the two questions. Watch the property try to pass through both constitutional gates.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:6px">
+        <div>
+          <div class="field"><div class="flabel"><span>Gate 1 — Is it <b>necessary &amp; proper</b> (a real public use)?</span></div>
+            <div class="tog neutral" id="t2-g1"><button data-v="1" class="on">Yes</button><button data-v="0">No</button></div></div>
+        </div>
+        <div>
+          <div class="field"><div class="flabel"><span>Gate 2 — Is <b>just compensation</b> being paid?</span></div>
+            <div class="tog neutral" id="t2-g2"><button data-v="1" class="on">Yes</button><button data-v="0">No</button></div></div>
+        </div>
+      </div>
+      <div id="t2-track" style="position:relative;height:120px;margin:6px 0 14px;background:rgba(163,44,196,0.06);border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;padding:0 20px">
+        <div class="t2gate" id="t2gate1" style="left:33%"><span class="lab">GATE 1<br>Public Use</span></div>
+        <div class="t2gate" id="t2gate2" style="left:66%"><span class="lab">GATE 2<br>Just Comp.</span></div>
+        <div id="t2-token" style="position:absolute;left:20px;font-size:40px;transition:left .6s cubic-bezier(.5,0,.2,1)">🏠</div>
+        <div style="position:absolute;right:22px;text-align:center;color:var(--good);font-weight:800;font-size:12px;letter-spacing:.1em">PUBLIC<br>USE ✔</div>
+      </div>
+      <div id="t2-verdict" class="verdict pass" style="margin-top:auto"><div class="vtitle">✔ Constitutional taking</div>Both gates are open. The taking serves a public use <b>and</b> pays just compensation — it satisfies the Fifth Amendment, just as in <i>Kelo</i>.</div>
+    </div>
+  </div>
+</section>
+<style>
+.t2gate{position:absolute;top:8px;height:104px;width:4px;background:var(--good);border-radius:4px;transition:.3s;
+  box-shadow:0 0 14px rgba(84,227,155,0.6)}
+.t2gate.shut{background:var(--bad);box-shadow:0 0 14px rgba(255,122,150,0.6)}
+.t2gate .lab{position:absolute;top:-2px;left:10px;font-size:10.5px;font-weight:800;letter-spacing:.08em;
+  color:var(--dim);line-height:1.2;white-space:nowrap}
+.t2gate.shut .lab{color:var(--bad)}
+</style>
+<script>
+(function(){
+  var g1=1,g2=1;
+  var track=document.getElementById('t2-track');
+  var token=document.getElementById('t2-token');
+  var gate1=document.getElementById('t2gate1'),gate2=document.getElementById('t2gate2');
+  var vd=document.getElementById('t2-verdict');
+  function wire(id,setter){
+    document.getElementById(id).querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(){
+        this.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+        this.classList.add('on');setter(+this.dataset.v);render();
+      });
+    });
+  }
+  wire('t2-g1',function(v){g1=v});
+  wire('t2-g2',function(v){g2=v});
+  function render(){
+    gate1.classList.toggle('shut',!g1);
+    gate2.classList.toggle('shut',!g2);
+    if(!g1){
+      token.style.left='calc(33% - 26px)';
+      vd.className='verdict fail pop';
+      vd.innerHTML='<div class="vtitle">✖ Blocked at Gate 1</div>This taking <b>fails the public‑use test</b>. Without a genuine, necessary public purpose the government has no authority to take the land — it stops here.';
+    }else if(!g2){
+      token.style.left='calc(66% - 26px)';
+      vd.className='verdict fail pop';
+      vd.innerHTML='<div class="vtitle">✖ Blocked at Gate 2</div>The purpose is public, but <b>just compensation is missing</b>. This directly violates the <b>Fifth Amendment</b> — the taking cannot proceed until the owner is fairly paid.';
+    }else{
+      token.style.left='calc(100% - 66px)';
+      vd.className='verdict pass pop';
+      vd.innerHTML='<div class="vtitle">✔ Constitutional taking</div>Both gates are open. The taking serves a public use <b>and</b> pays just compensation — it satisfies the Fifth Amendment, just as in <i>Kelo</i>.';
+    }
+  }
+  render();
+})();
+</script>
+
+<!-- ===== SLIDE 14 · TOOL 3: DECISION SIMULATOR ===== -->
+<section class="slide" data-title="Tool · Eminent Domain Simulator">
+  <div class="livebadge"><span class="dot"></span>Live Tool · 03</div>
+  <div class="kicker">Interactive Tool 3 of 10 · Flagship</div>
+  <h2 class="headline h-md">You Are the Government — Decision Simulator</h2>
+  <div class="tool" style="flex:1;margin-top:12px">
+    <div class="tool-bar"><div class="dots"><i></i><i></i><i></i></div><span class="tt">Design a taking. See if it holds up in court.</span><span class="badge">Set the controls</span></div>
+    <div class="tool-body" style="flex-direction:row;gap:26px;padding:18px 24px">
+      <div style="flex:1.05">
+        <div class="hint" style="margin-bottom:12px"><span class="pt">🕹️</span> Pick a purpose, then adjust the sliders. The verdict updates live.</div>
+        <div class="field"><div class="flabel"><span>What is the land being taken <b>for</b>?</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="t3-purpose">
+            <button class="opt on" data-p="infra">🛣️ Public infrastructure</button>
+            <button class="opt" data-p="redev">🏙️ Community redevelopment</button>
+            <button class="opt" data-p="private">🏬 Transfer to a private developer</button>
+            <button class="opt" data-p="wall">🚧 Security barrier / wall</button>
+          </div></div>
+        <div class="field"><div class="flabel"><span>Public benefit — jobs, tax revenue, infrastructure</span><b id="t3-ben-v">70%</b></div>
+          <input type="range" id="t3-ben" min="0" max="100" value="70"></div>
+        <div class="field"><div class="flabel"><span>Compensation offered — as % of fair market value</span><b id="t3-comp-v">100%</b></div>
+          <input type="range" id="t3-comp" min="0" max="160" value="100"></div>
+        <div class="field"><div class="flabel"><span>Is the land already in productive use?</span></div>
+          <div class="tog neutral" id="t3-prod"><button data-v="0" class="on">No — vacant / blighted</button><button data-v="1">Yes — thriving</button></div></div>
+      </div>
+      <div style="flex:.95;display:flex;flex-direction:column;gap:12px">
+        <div>
+          <div class="flabel" style="margin-bottom:6px"><span style="font-size:13px;color:var(--dim);font-weight:600">① Necessary &amp; Proper</span><b id="t3-m1v" style="font-size:14px;color:var(--purple-light);font-family:var(--serif)">—</b></div>
+          <div class="meter" id="t3-m1"><i style="width:0"></i></div>
+        </div>
+        <div>
+          <div class="flabel" style="margin-bottom:6px"><span style="font-size:13px;color:var(--dim);font-weight:600">② Just Compensation</span><b id="t3-m2v" style="font-size:14px;color:var(--purple-light);font-family:var(--serif)">—</b></div>
+          <div class="meter" id="t3-m2"><i style="width:0"></i></div>
+        </div>
+        <div id="t3-verdict" class="verdict" style="flex:1;display:flex;flex-direction:column;justify-content:center"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var purpose='infra',ben=70,comp=100,prod=0;
+  var pbase={infra:88,redev:70,private:42,wall:48};
+  var m1=document.querySelector('#t3-m1 i'),m2=document.querySelector('#t3-m2 i');
+  var m1v=document.getElementById('t3-m1v'),m2v=document.getElementById('t3-m2v');
+  var vd=document.getElementById('t3-verdict');
+  var benEl=document.getElementById('t3-ben'),compEl=document.getElementById('t3-comp');
+  function fill(el){var min=+el.min,max=+el.max,p=(el.value-min)/(max-min)*100;
+    el.style.background='linear-gradient(90deg,var(--purple) '+p+'%,rgba(217,143,240,0.18) '+p+'%)';}
+  function clamp(x){return Math.max(0,Math.min(100,x));}
+  document.getElementById('t3-purpose').querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById('t3-purpose').querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      this.classList.add('on');purpose=this.dataset.p;render();
+    });
+  });
+  document.getElementById('t3-prod').querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      this.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      this.classList.add('on');prod=+this.dataset.v;render();
+    });
+  });
+  benEl.addEventListener('input',function(){ben=+this.value;document.getElementById('t3-ben-v').textContent=ben+'%';fill(this);render();});
+  compEl.addEventListener('input',function(){comp=+this.value;document.getElementById('t3-comp-v').textContent=comp+'%';fill(this);render();});
+  function render(){
+    var np=clamp(pbase[purpose]*0.5 + ben*0.5 - (prod?14:0));
+    var compMeter=Math.min(comp,100);
+    // meter colors
+    document.getElementById('t3-m1').className='meter '+(np>=65?'good':np>=45?'warn':'bad');
+    document.getElementById('t3-m2').className='meter '+(comp>=100?'good':comp>=80?'warn':'bad');
+    m1.style.width=np+'%';m2.style.width=compMeter+'%';
+    m1v.textContent=Math.round(np)+' / 100';m2v.textContent=comp+'% paid';
+    // verdict
+    if(comp<80){
+      vd.className='verdict fail pop';
+      vd.innerHTML='<div class="vtitle">✖ Likely Unconstitutional</div>Compensation is below fair value, so the taking <b>fails the Fifth Amendment</b>. No matter how strong the public purpose, an owner must be paid justly.';
+    }else if(purpose==='private' && ben<55){
+      vd.className='verdict mid pop';
+      vd.innerHTML='<div class="vtitle">⚠ Legally Contested</div>Handing land to a private developer with thin public benefit strains the <b>“public use”</b> line — the exact objection raised by critics of <i>Kelo</i>.';
+    }else if(np>=65 && comp>=100){
+      vd.className='verdict pass pop';
+      vd.innerHTML='<div class="vtitle">✔ Constitutional</div>Strong public purpose <b>and</b> full just compensation — this taking clears <b>both</b> requirements, the same reasoning that upheld the taking in <i>Kelo</i>.';
+    }else if(np>=52){
+      vd.className='verdict mid pop';
+      vd.innerHTML='<div class="vtitle">⚠ Permissible but Scrutinized</div>The public purpose is workable and compensation is fair, but the benefit is modest. Courts would look closely — keep compensation at or above fair value.';
+    }else{
+      vd.className='verdict fail pop';
+      vd.innerHTML='<div class="vtitle">✖ Weak Public Purpose</div>The public benefit is too thin to justify overriding private ownership. This risks being struck down as <b>not necessary &amp; proper</b>.';
+    }
+  }
+  fill(benEl);fill(compEl);render();
+})();
+</script>
+
+<!-- ===== SLIDE 15 · DIVIDER: DEBATE ===== -->
+<section class="slide divider" data-title="Both Sides">
+  <div class="bignum">II</div>
+  <div style="margin-top:auto;margin-bottom:auto">
+    <div class="kicker">Part Two</div>
+    <h2 class="headline h-xl">Both Sides of<br>the Argument</h2>
+    <p class="lead" style="max-width:680px;margin-top:20px">There is real debate over the government's power to take private land (Block &amp; Block, 2019). Before any judgment, we owe each side a fair hearing.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 16 · THE CASE FOR ===== -->
+<section class="slide" data-title="The Case For">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker" style="color:var(--good)"><span style="background:var(--good)"></span>Argument · In Favor</div>
+  <h2 class="headline h-lg">The case <span style="color:var(--good)">for</span> the government's power</h2>
+  <div class="spread" style="margin-top:8px">
+    <div class="col">
+      <ul class="check" style="--c:var(--good)">
+        <li><b>Redistributes essential resources</b> to benefit the whole community, not just individual owners.</li>
+        <li><b>Enables economic growth</b> — assembling land for projects that create jobs and expand the tax base.</li>
+        <li><b>Meets community needs</b> the private market can't address on its own.</li>
+        <li><b>Upheld by the Supreme Court</b> in <i>Kelo</i> — the government was found to be acting within its rights.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="card hi" style="padding:28px">
+        <div class="quote" style="font-size:20px;border-color:var(--good)">The government is focused on creating resources that best meet the community's needs — and can redistribute those resources for the public benefit.<span class="by">— Reflecting LexisNexis (2023) &amp; the debate in Block &amp; Block (2019)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 17 · THE CASE AGAINST ===== -->
+<section class="slide" data-title="The Case Against">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker" style="color:var(--bad)"><span style="background:var(--bad)"></span>Argument · Against</div>
+  <h2 class="headline h-lg">The case <span style="color:var(--bad)">against</span> — and the risk of abuse</h2>
+  <div class="spread" style="margin-top:8px">
+    <div class="col">
+      <div class="card hi" style="padding:28px">
+        <div class="quote" style="font-size:20px;border-color:var(--bad)">Critics argued the government <i>misused</i> its power — taking property that was already being used in ways that benefited the economy.<span class="by">— The objection raised by Susette Kelo</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <ul class="check" style="--c:var(--bad)">
+        <li><b>Property rights matter.</b> Owners can be forced to give up land they never wished to sell.</li>
+        <li><b>The "public use" line blurs</b> when land passes from one private party to another.</li>
+        <li><b>Public funds can be wasted</b> on projects with limited real benefit — as critics said of the border wall.</li>
+        <li><b>Real harm can follow</b> — environmental damage and displacement of residents.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hint" style="margin-top:16px;border-style:solid;border-color:var(--line2)"><span class="pt">🧭</span> So where <i>should</i> government sit between total freedom and total control? Slide the scale next.</div>
+</section>
+
+<!-- ===== SLIDE 18 · TOOL 4: SPECTRUM SLIDER ===== -->
+<section class="slide" data-title="Tool · Government Role Spectrum">
+  <div class="livebadge"><span class="dot"></span>Live Tool · 04</div>
+  <div class="kicker">Interactive Tool 4 of 10</div>
+  <h2 class="headline h-md">The Government Role Spectrum</h2>
+  <div class="tool" style="flex:1;margin-top:14px">
+    <div class="tool-bar"><div class="dots"><i></i><i></i><i></i></div><span class="tt">How much should government intervene? Find the balance.</span><span class="badge">Slide it</span></div>
+    <div class="tool-body">
+      <div class="hint"><span class="pt">↔️</span> Drag the slider between a pure free market and heavy state control. Watch the two values trade off.</div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--dim);margin:8px 4px 6px">
+        <span>← Pure private market</span><span>Heavy intervention →</span>
+      </div>
+      <div style="position:relative">
+        <div id="t4-zone" style="position:absolute;top:-6px;bottom:-6px;left:40%;width:25%;background:rgba(84,227,155,0.14);border:1px dashed var(--good);border-radius:8px;pointer-events:none"></div>
+        <input type="range" id="t4" min="0" max="100" value="30" style="position:relative;z-index:2">
+      </div>
+      <div style="display:flex;gap:22px;margin-top:22px">
+        <div style="flex:1">
+          <div class="flabel" style="margin-bottom:6px"><span style="font-size:13px;font-weight:600;color:var(--dim)">🔑 Property rights &amp; freedom</span><b id="t4-r" style="font-family:var(--serif);color:var(--purple-light)">—</b></div>
+          <div class="meter"><i id="t4-rbar" style="width:0"></i></div>
+        </div>
+        <div style="flex:1">
+          <div class="flabel" style="margin-bottom:6px"><span style="font-size:13px;font-weight:600;color:var(--dim)">🌍 Fairness &amp; community needs</span><b id="t4-f" style="font-family:var(--serif);color:var(--purple-light)">—</b></div>
+          <div class="meter"><i id="t4-fbar" style="width:0"></i></div>
+        </div>
+      </div>
+      <div id="t4-note" class="verdict" style="margin-top:20px"></div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var el=document.getElementById('t4');
+  var rbar=document.getElementById('t4-rbar'),fbar=document.getElementById('t4-fbar');
+  var rv=document.getElementById('t4-r'),fv=document.getElementById('t4-f');
+  var note=document.getElementById('t4-note');
+  function fill(){var p=+el.value;el.style.background='linear-gradient(90deg,var(--purple) '+p+'%,rgba(217,143,240,0.18) '+p+'%)';}
+  function render(){
+    var v=+el.value,r=100-v,f=v;
+    rbar.style.width=r+'%';fbar.style.width=f+'%';
+    rv.textContent=r+'%';fv.textContent=f+'%';
+    var t,cls;
+    if(v<20){t='<div class="vtitle">🏝️ Pure free market</div>Property rights are at their strongest — but the community\'s needs can go unmet, and public projects may never get built.';cls='';}
+    else if(v<40){t='<div class="vtitle">🍃 Light touch</div>Mostly private ownership; government steps in only rarely. Freedom stays high, but big collective projects are hard to coordinate.';cls='';}
+    else if(v<=65){t='<div class="vtitle">⭐ Balanced — the memo\'s recommended zone</div>Government intervenes <b>only for a genuine greater good</b>, and always pays fair compensation. Property rights are respected <i>and</i> real community needs get met. This is where eminent domain belongs.';cls='pass';}
+    else if(v<85){t='<div class="vtitle">🏗️ Interventionist</div>The state actively reshapes land use to hit public goals. Fairness levers are powerful, but private ownership increasingly bends to government priorities.';cls='mid';}
+    else{t='<div class="vtitle">⚠️ Heavy control</div>Maximum fairness levers — but private ownership is heavily curtailed, and the door to <b>misuse of power</b> swings wide open.';cls='mid';}
+    note.className='verdict '+cls+' pop';note.innerHTML=t;
+  }
+  el.addEventListener('input',function(){fill();render();});
+  fill();render();
+})();
+</script>
+
+<!-- ===== SLIDE 19 · STAKEHOLDERS INTRO ===== -->
+<section class="slide" data-title="Who Is Affected">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker">Section 2 · Real People, Real Stakes</div>
+  <h2 class="headline h-lg">A single taking touches <span class="accent">many</span> lives</h2>
+  <p class="subhead" style="margin-top:8px;max-width:840px">Eminent domain is never abstract. Residents, landlords, tenants, developers, taxpayers, and the environment all feel it differently — with real gains for some and real losses for others.</p>
+  <div class="grid g4" style="margin-top:28px;flex:1;align-content:center">
+    <div class="card" style="text-align:center"><span class="ico" style="font-size:34px">🏠</span><h4 style="font-size:18px">Residents</h4></div>
+    <div class="card" style="text-align:center"><span class="ico" style="font-size:34px">🏛️</span><h4 style="font-size:18px">City &amp; Taxpayers</h4></div>
+    <div class="card" style="text-align:center"><span class="ico" style="font-size:34px">🏗️</span><h4 style="font-size:18px">Developers</h4></div>
+    <div class="card" style="text-align:center"><span class="ico" style="font-size:34px">🌲</span><h4 style="font-size:18px">The Environment</h4></div>
+  </div>
+  <div class="hint" style="margin-top:22px;border-style:solid"><span class="pt">👇</span> Explore each stakeholder's gains and losses in the tool on the next slide.</div>
+</section>
+
+<!-- ===== SLIDE 20 · TOOL 5: STAKEHOLDER EXPLORER ===== -->
+<section class="slide" data-title="Tool · Stakeholder Impact Explorer">
+  <div class="livebadge"><span class="dot"></span>Live Tool · 05</div>
+  <div class="kicker">Interactive Tool 5 of 10</div>
+  <h2 class="headline h-md">Stakeholder Impact Explorer</h2>
+  <div class="tool" style="flex:1;margin-top:12px">
+    <div class="tool-bar"><div class="dots"><i></i><i></i><i></i></div><span class="tt">Who wins and who loses?</span><span class="badge">Pick a group</span></div>
+    <div class="tool-body" style="flex-direction:row;gap:22px;padding:18px 24px">
+      <div style="flex:.7;display:flex;flex-direction:column;gap:9px" id="t5-tiles">
+        <button class="opt on" data-k="res">🏠 &nbsp;Homeowners &amp; Residents</button>
+        <button class="opt" data-k="city">🏛️ &nbsp;City &amp; Government</button>
+        <button class="opt" data-k="dev">🏗️ &nbsp;Developers</button>
+        <button class="opt" data-k="ten">🔑 &nbsp;Tenants &amp; Renters</button>
+        <button class="opt" data-k="env">🌲 &nbsp;The Environment</button>
+      </div>
+      <div style="flex:1.3;display:flex;flex-direction:column">
+        <div id="t5-title" style="font-family:var(--serif);font-size:22px;color:var(--text);margin-bottom:12px"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1">
+          <div class="side pro" style="border-radius:12px;padding:16px 18px"><h3 style="font-size:16px;margin-bottom:8px">Gains</h3><ul id="t5-pro"></ul></div>
+          <div class="side con" style="border-radius:12px;padding:16px 18px"><h3 style="font-size:16px;margin-bottom:8px">Losses</h3><ul id="t5-con"></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var D={
+    res:{t:"🏠 Homeowners & Residents",
+      pro:["Fair‑market compensation is guaranteed by the Fifth Amendment.","New public projects — roads, parks — can lift nearby quality of life."],
+      con:["Can lose a home they never wished to sell.","Sentimental value that money can't replace is gone.","Susette Kelo's own home was among the 15 taken."]},
+    city:{t:"🏛️ City & Government",
+      pro:["Can assemble land for redevelopment that grows jobs and the tax base.","Delivers infrastructure the private market won't build alone."],
+      con:["Faces backlash and legal costs if a taking looks like misuse.","Must prove the taking is necessary, proper, and fairly paid."]},
+    dev:{t:"🏗️ Developers",
+      pro:["Access to assembled parcels impossible to buy piece‑by‑piece.","Redevelopment can revitalize blighted areas."],
+      con:["Private‑to‑private transfers draw the sharpest “public use” criticism.","This was the core objection in <i>Kelo</i>."]},
+    ten:{t:"🔑 Tenants & Renters",
+      pro:["Redevelopment can add new — sometimes better — housing.","Upgraded areas can mean improved amenities."],
+      con:["Displacement: renters have weaker protections than owners.","“Improvement” of an area often pushes rents upward."]},
+    env:{t:"🌲 The Environment",
+      pro:["Public land can be preserved or improved through planning.","Coordinated projects can protect shared natural resources."],
+      con:["The border wall affected UNESCO‑protected land.","Criticized for harming the biodiversity of a protected area.","Large projects can spend public funds for limited benefit."]}
+  };
+  var tiles=document.getElementById('t5-tiles');
+  var title=document.getElementById('t5-title');
+  var pro=document.getElementById('t5-pro'),con=document.getElementById('t5-con');
+  function show(k){
+    var d=D[k];title.textContent=d.t;
+    pro.innerHTML=d.pro.map(function(x){return '<li>'+x+'</li>'}).join('');
+    con.innerHTML=d.con.map(function(x){return '<li>'+x+'</li>'}).join('');
+    title.parentNode.classList.remove('pop');void title.parentNode.offsetWidth;title.parentNode.classList.add('pop');
+  }
+  tiles.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      tiles.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      this.classList.add('on');show(this.dataset.k);
+    });
+  });
+  show('res');
+})();
+</script>
+
+<!-- ===== SLIDE 21 · DIVIDER: KELO ===== -->
+<section class="slide divider" data-title="Kelo v. New London">
+  <div class="bignum">III</div>
+  <div style="margin-top:auto;margin-bottom:auto">
+    <div class="kicker">The Landmark Case</div>
+    <h2 class="headline h-xl"><i>Kelo v.</i><br>City of New London</h2>
+    <p class="lead" style="max-width:700px;margin-top:20px">545 U.S. 469 (2005) — the case that defined how far "public use" can stretch, and the centerpiece of this memo.</p>
+    <p class="small" style="margin-top:16px">Source: LexisNexis (2023)</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 22 · THE FACTS ===== -->
+<section class="slide" data-title="Kelo · The Facts">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker">Kelo · The Facts</div>
+  <div class="spread">
+    <div class="col stack" style="flex:1.1">
+      <h2 class="headline h-lg">One homeowner takes on a city</h2>
+      <p class="lead"><b class="accent2">Susette Kelo</b> sued the City of New London, Connecticut, after it moved to take <b>15 properties</b> — including her home — under its eminent domain power.</p>
+      <p class="body">The homes weren't blighted or abandoned. They were lived‑in properties in a working neighborhood. That fact would become the core of the fight.</p>
+    </div>
+    <div class="col">
+      <div class="grid g2" style="gap:14px">
+        <div class="card hi" style="text-align:center"><div class="stat">15</div><div class="statlabel">private properties targeted</div></div>
+        <div class="card hi" style="text-align:center"><div class="stat">5–4</div><div class="statlabel">the Supreme Court split</div></div>
+        <div class="card hi" style="text-align:center"><div class="stat">2005</div><div class="statlabel">year of the ruling</div></div>
+        <div class="card hi" style="text-align:center"><div class="stat">1</div><div class="statlabel">homeowner who fought back</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 23 · THE GOAL ===== -->
+<section class="slide" data-title="Kelo · The Goal">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker">Kelo · The City's Goal</div>
+  <h2 class="headline h-lg">Land for a <span class="accent">comprehensive redevelopment</span></h2>
+  <p class="subhead" style="margin-top:8px;max-width:860px">New London wanted to assemble the parcels for a large redevelopment plan intended to revitalize the area and spur economic growth — new jobs, new investment, and a bigger tax base for the community.</p>
+  <div class="grid g3" style="margin-top:30px;flex:1;align-content:center">
+    <div class="card"><span class="ico">💼</span><h4>New Jobs</h4><p>Redevelopment promised employment and fresh economic activity for the city.</p></div>
+    <div class="card"><span class="ico">🏦</span><h4>Tax Revenue</h4><p>A revitalized district would broaden New London's tax base.</p></div>
+    <div class="card"><span class="ico">🏙️</span><h4>Public Benefit</h4><p>The city framed the whole project as serving the public good — the crux of its legal case.</p></div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 24 · ARGUMENTS ===== -->
+<section class="slide" data-title="Kelo · The Two Arguments">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker">Kelo · Two Competing Arguments</div>
+  <h2 class="headline h-md" style="margin-bottom:18px">Whose reading of "public use" wins?</h2>
+  <div class="versus" style="flex:1">
+    <div class="side con">
+      <h3>🏠 Susette Kelo</h3>
+      <ul>
+        <li>The land was <b>already in productive use</b> — lived‑in homes benefiting the community.</li>
+        <li>Taking homes to hand to a redevelopment plan is <b>misuse and abuse</b> of eminent domain.</li>
+        <li>This isn't a true <b>"public use"</b> — it's economic ambition dressed up as public purpose.</li>
+      </ul>
+    </div>
+    <div class="vs-badge">vs</div>
+    <div class="side pro">
+      <h3>🏛️ City of New London</h3>
+      <ul>
+        <li>Economic redevelopment <b>is</b> a legitimate public purpose.</li>
+        <li>It will create <b>jobs and revenue</b> for the entire community.</li>
+        <li>Owners will receive <b>just compensation</b> under the Fifth Amendment.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 25 · TOOL 6: KELO CASE EXPLORER ===== -->
+<section class="slide" data-title="Tool · Kelo Case Explorer">
+  <div class="livebadge"><span class="dot"></span>Live Tool · 06</div>
+  <div class="kicker">Interactive Tool 6 of 10</div>
+  <h2 class="headline h-md">Walk Through <i>Kelo</i> — Then Cast Your Vote</h2>
+  <div class="tool" style="flex:1;margin-top:10px">
+    <div class="tool-bar"><div class="dots"><i></i><i></i><i></i></div><span class="tt">Step through the case, then rule for yourself</span><span class="badge" id="t6-badge">Step 1 / 5</span></div>
+    <div class="tool-body" style="flex-direction:row;gap:24px;padding:18px 24px">
+      <div style="flex:.9">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--dim2);margin-bottom:8px">THE 15 PROPERTIES</div>
+        <div id="t6-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px"></div>
+        <div id="t6-legend" style="margin-top:12px;font-size:12px;color:var(--dim);line-height:1.5"></div>
+      </div>
+      <div style="flex:1.25;display:flex;flex-direction:column;min-height:0">
+        <div id="t6-title" style="font-family:var(--serif);font-size:21px;color:var(--purple-light);margin-bottom:8px"></div>
+        <div id="t6-body" class="body" style="color:var(--text);font-size:16px;flex:1"></div>
+        <div id="t6-vote" style="display:none;gap:10px;margin:8px 0 10px">
+          <button class="opt" data-v="protect" style="flex:1;text-align:center">🛡️ Protect the homes</button>
+          <button class="opt" data-v="allow" style="flex:1;text-align:center">🏛️ Allow the taking</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px">
+          <button class="btn ghost sm" id="t6-prev">◀ Back</button>
+          <div id="t6-dots" style="display:flex;gap:6px;flex:1;justify-content:center"></div>
+          <button class="btn sm" id="t6-next">Next ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.t6cell{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:19px;
+  background:var(--panel2);border:1px solid var(--line);transition:.4s}
+.t6cell.planned{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn) inset;background:var(--warn-bg)}
+.t6cell.taken{background:var(--purple);border-color:var(--purple-light);box-shadow:0 4px 12px rgba(163,44,196,0.4)}
+</style>
+<script>
+(function(){
+  var steps=[
+    {t:"① The Facts",b:"Susette Kelo sued the City of New London for taking <b>15 private properties</b> under its eminent‑domain power. These were lived‑in homes — not blighted or abandoned.",mode:"homes",leg:"🏠 = an occupied private home"},
+    {t:"② The Redevelopment Plan",b:"The city wanted the parcels for a <b>comprehensive redevelopment plan</b> — assembling the land to create jobs, investment, and a larger tax base for the whole community.",mode:"planned",leg:"🟡 outline = marked for the redevelopment plan"},
+    {t:"③ Kelo's Argument",b:"Kelo argued the government <b>misused its power</b>. The land was <i>already being used</i> in ways that benefited the economy — so taking it wasn't a genuine <b>“public use.”</b>",mode:"planned",leg:"The homes were productive — that's Kelo's key point"},
+    {t:"④ The City's Argument",b:"The city countered that <b>economic redevelopment is a public purpose</b>: it would create jobs and revenue for everyone, and owners would receive <b>just compensation</b> under the Fifth Amendment.",mode:"planned",leg:"Two constitutional tests were in play: public use + just compensation"},
+    {t:"⑤ The Ruling — You Decide First",b:"The government must satisfy two requirements: the taking must be <b>necessary &amp; proper</b>, and it must pay <b>just compensation</b>. <b>How would you rule?</b>",mode:"decide",leg:"Cast your vote above, then see what the Supreme Court held."}
+  ];
+  var i=0,voted=false;
+  var grid=document.getElementById('t6-grid');
+  for(var c=0;c<15;c++){var d=document.createElement('div');d.className='t6cell';d.textContent='🏠';grid.appendChild(d);}
+  var cells=grid.querySelectorAll('.t6cell');
+  var title=document.getElementById('t6-title'),body=document.getElementById('t6-body'),leg=document.getElementById('t6-legend');
+  var vote=document.getElementById('t6-vote'),badge=document.getElementById('t6-badge');
+  var dots=document.getElementById('t6-dots');
+  var prev=document.getElementById('t6-prev'),next=document.getElementById('t6-next');
+  steps.forEach(function(_,k){var s=document.createElement('span');s.style.cssText='width:8px;height:8px;border-radius:50%;background:var(--line2);transition:.2s';dots.appendChild(s);});
+  function grid_mode(m){
+    cells.forEach(function(cl){
+      cl.classList.remove('planned','taken');
+      if(m==='planned'){cl.classList.add('planned');}
+      if(m==='taken'){cl.classList.add('taken');cl.textContent='🏛️';}
+      else{cl.textContent='🏠';}
+    });
+  }
+  function render(){
+    var s=steps[i];title.textContent=s.t;body.innerHTML=s.b;leg.innerHTML=s.leg;
+    badge.textContent='Step '+(i+1)+' / 5';
+    grid_mode(voted&&i===4?'taken':s.mode);
+    vote.style.display=(i===4&&!voted)?'flex':'none';
+    prev.style.visibility=i===0?'hidden':'visible';
+    next.textContent=i===4?'Restart ⟲':'Next ▶';
+    dots.querySelectorAll('span').forEach(function(sp,k){sp.style.background=k===i?'var(--purple-light)':'var(--line2)';sp.style.transform=k===i?'scale(1.4)':'none';});
+    body.parentNode.classList.remove('fade');void body.offsetWidth;
+  }
+  prev.addEventListener('click',function(){if(i>0){i--;render();}});
+  next.addEventListener('click',function(){if(i<4){i++;render();}else{i=0;voted=false;render();}});
+  vote.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      voted=true;var choice=this.dataset.v;
+      grid_mode('taken');vote.style.display='none';
+      var lead=choice==='protect'
+        ? "You voted to <b>protect the homes</b> — but the Court disagreed."
+        : "You voted to <b>allow the taking</b> — and the Court agreed.";
+      title.textContent='⚖️ The Supreme Court Ruled 5–4';
+      body.innerHTML=lead+" In a <b>5–4 decision</b>, the Court held the taking was <b>constitutional</b>: the government was within its rights because the redevelopment served a public purpose <b>and</b> owners received just compensation. All 15 properties could be taken.";
+      leg.innerHTML="🏛️ = property lawfully taken for public use";
+    });
+  });
+  render();
+})();
+</script>
+
+<!-- ===== SLIDE 26 · THE RULING ===== -->
+<section class="slide center" data-title="Kelo · The Ruling">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div style="text-align:center;max-width:920px">
+    <div class="kicker" style="justify-content:center">Kelo · The Ruling</div>
+    <div class="stat" style="font-size:80px">5 – 4</div>
+    <h2 class="headline h-lg" style="margin-top:6px">The government was <span class="accent">within its rights</span></h2>
+    <p class="lead" style="margin-top:20px">The Supreme Court affirmed that New London could take the land. The government is <b class="accent2">legally entitled to convert private property into productive public resources</b> when the two requirements are met.</p>
+    <div class="grid g2" style="margin-top:26px;text-align:left">
+      <div class="card hi"><h4>✔ Necessary &amp; Proper</h4><p>Economic redevelopment counted as a genuine public purpose.</p></div>
+      <div class="card hi"><h4>✔ Just Compensation</h4><p>Owners would be paid fair value, satisfying the Fifth Amendment.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 27 · THE CONTROVERSY ===== -->
+<section class="slide" data-title="Kelo · The Controversy">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker" style="color:var(--warn)"><span style="background:var(--warn)"></span>Kelo · The Lingering Controversy</div>
+  <div class="spread">
+    <div class="col stack" style="flex:1.1">
+      <h2 class="headline h-lg">A win that still <span style="color:var(--warn)">divides</span></h2>
+      <p class="lead">Even after the ruling, critics — led by Kelo herself — insisted the power had been <b>misused</b>: the properties were already benefiting the economy.</p>
+      <p class="body">The case became a national flashpoint. If a city can take your home and give the land to a private redevelopment, where exactly is the line around <i>"public use"</i>? That unease sets up the next section: takings that many believe went too far.</p>
+    </div>
+    <div class="col">
+      <div class="card hi" style="padding:28px">
+        <div class="quote" style="border-color:var(--warn);font-size:21px">The government misused its eminent domain power — the property was already being used in ways that benefited the economy.<span class="by">— The enduring objection from the Kelo side</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 28 · JUST COMPENSATION ===== -->
+<section class="slide" data-title="Just Compensation">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker">Section 3 · The Price of a Taking</div>
+  <div class="spread">
+    <div class="col stack" style="flex:1.1">
+      <h2 class="headline h-lg">What makes compensation "just"?</h2>
+      <p class="lead">The Fifth Amendment doesn't let the government take for free. Owners are owed the <b class="accent2">fair value</b> of what's taken — the guarantee that turns a seizure into a lawful exchange.</p>
+      <p class="body">But "fair" is contested. Market value is the legal baseline — yet owners often value a home for reasons no appraisal captures. Where does <i>fair</i> end and <i>felt loss</i> begin?</p>
+    </div>
+    <div class="col">
+      <div class="card hi" style="text-align:center;padding:30px">
+        <span class="ico" style="font-size:40px">💵</span>
+        <h4 style="font-size:22px">Fair Market Value</h4>
+        <p style="font-size:16px">The legal standard: what the property would sell for on the open market. Meet it, and the taking clears the Fifth Amendment's second requirement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 29 · TOOL 7: COMPENSATION CALCULATOR ===== -->
+<section class="slide" data-title="Tool · Just Compensation Calculator">
+  <div class="livebadge"><span class="dot"></span>Live Tool · 07</div>
+  <div class="kicker">Interactive Tool 7 of 10</div>
+  <h2 class="headline h-md">Just Compensation Calculator</h2>
+  <div class="tool" style="flex:1;margin-top:12px">
+    <div class="tool-bar"><div class="dots"><i></i><i></i><i></i></div><span class="tt">Is the offer actually fair?</span><span class="badge">Drag the sliders</span></div>
+    <div class="tool-body" style="flex-direction:row;gap:26px;padding:18px 24px">
+      <div style="flex:1">
+        <div class="hint" style="margin-bottom:12px"><span class="pt">💰</span> Set the numbers. The chart and verdict react instantly.</div>
+        <div class="field"><div class="flabel"><span>Fair market value of the home</span><b id="t7-fmv-v">$250k</b></div>
+          <input type="range" id="t7-fmv" min="50" max="500" step="10" value="250"></div>
+        <div class="field"><div class="flabel"><span>Government's offer</span><b id="t7-off-v">$220k</b></div>
+          <input type="range" id="t7-off" min="50" max="500" step="10" value="220"></div>
+        <div class="field"><div class="flabel"><span>Relocation &amp; moving costs</span><b id="t7-rel-v">$15k</b></div>
+          <input type="range" id="t7-rel" min="0" max="60" step="5" value="15"></div>
+        <div class="field"><div class="flabel"><span>Owner's sentimental / holdout premium</span><b id="t7-sent-v">20%</b></div>
+          <input type="range" id="t7-sent" min="0" max="60" step="5" value="20"></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+        <div class="t7row"><span class="t7lab">🏛️ Offer</span><div class="t7track"><div class="t7bar" id="t7b-off"></div></div><span class="t7val" id="t7v-off"></span></div>
+        <div class="t7row"><span class="t7lab">💵 Market value</span><div class="t7track"><div class="t7bar mv" id="t7b-fmv"></div></div><span class="t7val" id="t7v-fmv"></span></div>
+        <div class="t7row"><span class="t7lab">❤️ Owner's felt need</span><div class="t7track"><div class="t7bar need" id="t7b-need"></div></div><span class="t7val" id="t7v-need"></span></div>
+        <div id="t7-verdict" class="verdict" style="flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:4px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.t7row{display:flex;align-items:center;gap:10px}
+.t7lab{font-size:12.5px;color:var(--dim);width:96px;flex:none;text-align:right;font-weight:600}
+.t7track{flex:1;height:26px;background:rgba(217,143,240,0.10);border-radius:8px;overflow:hidden}
+.t7bar{height:100%;width:0;border-radius:8px;transition:width .4s ease;background:linear-gradient(90deg,var(--purple-deep),var(--purple-bright))}
+.t7bar.mv{background:linear-gradient(90deg,#3a7d55,var(--good))}
+.t7bar.need{background:linear-gradient(90deg,#8a2b52,#ff7a96)}
+.t7val{font-family:var(--serif);font-size:14px;color:var(--lavender);width:64px;flex:none}
+</style>
+<script>
+(function(){
+  var fmv=250,off=220,rel=15,sent=20;
+  function fill(el){var min=+el.min,max=+el.max,p=(el.value-min)/(max-min)*100;
+    el.style.background='linear-gradient(90deg,var(--purple) '+p+'%,rgba(217,143,240,0.18) '+p+'%)';}
+  function money(k){return '$'+ (k>=1000? (k/1000).toFixed(1)+'M' : k+'k');}
+  var els={fmv:document.getElementById('t7-fmv'),off:document.getElementById('t7-off'),rel:document.getElementById('t7-rel'),sent:document.getElementById('t7-sent')};
+  var vd=document.getElementById('t7-verdict');
+  function render(){
+    var need=Math.round(fmv*(1+sent/100)+rel);
+    var maxv=Math.max(off,fmv,need,1);
+    document.getElementById('t7b-off').style.width=(off/maxv*100)+'%';
+    document.getElementById('t7b-fmv').style.width=(fmv/maxv*100)+'%';
+    document.getElementById('t7b-need').style.width=(need/maxv*100)+'%';
+    document.getElementById('t7v-off').textContent=money(off);
+    document.getElementById('t7v-fmv').textContent=money(fmv);
+    document.getElementById('t7v-need').textContent=money(need);
+    if(off<fmv){
+      vd.className='verdict fail pop';
+      vd.innerHTML='<div class="vtitle">✖ Not Just Compensation</div>The offer is <b>below fair market value</b> — it falls short of the Fifth Amendment\'s legal standard. The owner is being under‑paid by about <b>'+money(fmv-off)+'</b>.';
+    }else if(off>=need){
+      vd.className='verdict pass pop';
+      vd.innerHTML='<div class="vtitle">✔ Fully Fair</div>The offer meets fair market value <b>and</b> covers relocation and the owner\'s premium. Legally just — and satisfying to the owner too.';
+    }else if(off>=fmv+rel){
+      vd.className='verdict pass pop';
+      vd.innerHTML='<div class="vtitle">✔ Legally Just</div>The offer meets fair market value and covers moving costs — it satisfies the Constitution. A <b>'+money(need-off)+'</b> gap in <i>felt</i> value remains, which money alone can\'t close.';
+    }else{
+      vd.className='verdict mid pop';
+      vd.innerHTML='<div class="vtitle">⚠ Just, But Tight</div>The offer clears fair market value (the legal test) but doesn\'t fully cover relocation and sentiment. The owner still feels short by about <b>'+money(need-off)+'</b>.';
+    }
+  }
+  els.fmv.addEventListener('input',function(){fmv=+this.value;document.getElementById('t7-fmv-v').textContent=money(fmv);fill(this);render();});
+  els.off.addEventListener('input',function(){off=+this.value;document.getElementById('t7-off-v').textContent=money(off);fill(this);render();});
+  els.rel.addEventListener('input',function(){rel=+this.value;document.getElementById('t7-rel-v').textContent=money(rel);fill(this);render();});
+  els.sent.addEventListener('input',function(){sent=+this.value;document.getElementById('t7-sent-v').textContent=sent+'%';fill(this);render();});
+  Object.keys(els).forEach(function(k){fill(els[k]);});
+  render();
+})();
+</script>
+
+<!-- ===== SLIDE 30 · WHEN IS IT JUST ===== -->
+<section class="slide" data-title="When Is It Just?">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker">Section 3 · The Limits of a Price Tag</div>
+  <h2 class="headline h-lg">Fair on paper isn't always fair in <span class="accent">life</span></h2>
+  <p class="subhead" style="margin-top:8px;max-width:860px">A check can match the market — yet still miss what a place meant to the people who lived there. Three gaps a valuation struggles to capture:</p>
+  <div class="grid g3" style="margin-top:28px;flex:1;align-content:center">
+    <div class="card hi"><span class="ico">🏡</span><h4>Sentimental Value</h4><p>A family home, decades of memories — worth more to the owner than any appraisal will show.</p></div>
+    <div class="card hi"><span class="ico">📦</span><h4>Relocation Burden</h4><p>Moving, disruption, and starting over carry costs beyond the sale price of the property.</p></div>
+    <div class="card hi"><span class="ico">🤝</span><h4>The Holdout Premium</h4><p>An owner who never wished to sell reasonably wants more than a market‑clearing price.</p></div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 31 · TOOL 8: BALANCE SCALE ===== -->
+<section class="slide" data-title="Tool · Public Good Balance Scale">
+  <div class="livebadge"><span class="dot"></span>Live Tool · 08</div>
+  <div class="kicker">Interactive Tool 8 of 10</div>
+  <h2 class="headline h-md">The Public Good Balance Scale</h2>
+  <div class="tool" style="flex:1;margin-top:10px">
+    <div class="tool-bar"><div class="dots"><i></i><i></i><i></i></div><span class="tt">Does the public benefit outweigh the private cost?</span><span class="badge">Pick a case</span></div>
+    <div class="tool-body" style="flex-direction:row;gap:24px;padding:16px 24px">
+      <div style="flex:1;display:flex;flex-direction:column">
+        <div class="hint" style="margin-bottom:8px"><span class="pt">⚖️</span> Choose a real case, or drag the sliders. The scale tips toward the heavier side.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px" id="t8-cases">
+          <button class="opt on" data-c="redev">🏙️ Kelo redevelopment</button>
+          <button class="opt" data-c="highway">🛣️ Public highway</button>
+          <button class="opt" data-c="wall">🚧 Border wall</button>
+          <button class="opt" data-c="keystone">🛢️ Keystone XL pipeline</button>
+        </div>
+        <div class="field"><div class="flabel"><span>🌍 Public benefit (jobs, tax, infrastructure, safety)</span><b id="t8-bv2">62</b></div><input type="range" id="t8-ben" min="0" max="100" value="62"></div>
+        <div class="field"><div class="flabel"><span>🏚️ Private + environmental cost (homes, funds, harm)</span><b id="t8-cv2">55</b></div><input type="range" id="t8-cost" min="0" max="100" value="55"></div>
+        <div id="t8-verdict" class="verdict" style="margin-top:auto"></div>
+      </div>
+      <div style="flex:.9;display:flex;align-items:center;justify-content:center">
+        <div class="t8-stage">
+          <div class="t8-fulcrum"></div>
+          <div class="t8-beam" id="t8beam">
+            <div class="t8-pan left"><div class="t8-string"></div><div class="t8-plate" id="t8plateL">🌍 Benefit<b id="t8bv">62</b></div></div>
+            <div class="t8-pan right"><div class="t8-string"></div><div class="t8-plate" id="t8plateR">🏚️ Cost<b id="t8cv">55</b></div></div>
+          </div>
+          <div class="t8-post"></div>
+          <div class="t8-base"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.t8-stage{position:relative;width:340px;height:250px}
+.t8-beam{position:absolute;left:50%;top:64px;width:300px;height:9px;margin-left:-150px;border-radius:6px;
+  background:linear-gradient(90deg,var(--purple-light),var(--purple),var(--purple-light));
+  transition:transform .55s cubic-bezier(.4,0,.2,1);transform-origin:center;z-index:3;
+  box-shadow:0 2px 10px rgba(163,44,196,0.4)}
+.t8-pan{position:absolute;top:6px;display:flex;flex-direction:column;align-items:center}
+.t8-pan.left{left:-46px}.t8-pan.right{right:-46px}
+.t8-string{width:2px;height:30px;background:var(--line2)}
+.t8-plate{padding:9px 12px;border-radius:11px;border:1px solid var(--line2);background:var(--panel3);
+  text-align:center;font-size:12px;color:var(--dim);min-width:88px;transition:transform .55s;font-weight:600}
+.t8-plate b{display:block;font-family:var(--serif);font-size:22px;color:var(--purple-light);margin-top:1px}
+.t8-fulcrum{position:absolute;left:50%;top:52px;margin-left:-13px;border-left:13px solid transparent;
+  border-right:13px solid transparent;border-bottom:20px solid var(--purple-light);z-index:2}
+.t8-post{position:absolute;left:50%;top:72px;width:8px;height:120px;margin-left:-4px;border-radius:4px;
+  background:linear-gradient(180deg,var(--purple),var(--purple-deep))}
+.t8-base{position:absolute;left:50%;top:190px;width:150px;height:12px;margin-left:-75px;border-radius:8px;
+  background:linear-gradient(90deg,var(--purple-deep),var(--purple),var(--purple-deep))}
+</style>
+<script>
+(function(){
+  var presets={
+    redev:{b:62,c:55,note:"Upheld — but a close call. Real jobs and tax revenue weighed against lost homes."},
+    highway:{b:82,c:34,note:"A public highway: broad, clear public benefit with modest private cost."},
+    wall:{b:28,c:80,note:"The border wall took private land, affected UNESCO‑protected land, and drew heavy criticism for limited benefit and harm to biodiversity."},
+    keystone:{b:44,c:72,note:"Keystone XL — later reversed by the current administration as not serving the greater good."}
+  };
+  var ben=62,cost=55,note=presets.redev.note;
+  var beam=document.getElementById('t8beam');
+  var plateL=document.getElementById('t8plateL'),plateR=document.getElementById('t8plateR');
+  var benEl=document.getElementById('t8-ben'),costEl=document.getElementById('t8-cost');
+  var vd=document.getElementById('t8-verdict');
+  function fill(el){var p=+el.value;el.style.background='linear-gradient(90deg,var(--purple) '+p+'%,rgba(217,143,240,0.18) '+p+'%)';}
+  function render(){
+    document.getElementById('t8bv').textContent=ben;document.getElementById('t8cv').textContent=cost;
+    document.getElementById('t8-bv2').textContent=ben;document.getElementById('t8-cv2').textContent=cost;
+    var deg=Math.max(-16,Math.min(16,(cost-ben)*0.30));
+    beam.style.transform='rotate('+deg+'deg)';
+    plateL.style.transform='rotate('+(-deg)+'deg)';plateR.style.transform='rotate('+(-deg)+'deg)';
+    var diff=ben-cost;
+    if(diff>8){vd.className='verdict pass pop';vd.innerHTML='<div class="vtitle">✔ Serves the Greater Good</div>Public benefit clearly outweighs the private cost. This is eminent domain used the way it\'s meant to be. <span style="color:var(--dim)">'+note+'</span>';}
+    else if(diff<-8){vd.className='verdict fail pop';vd.innerHTML='<div class="vtitle">✖ Questionable — Likely Misuse</div>The cost outweighs the benefit. This is the pattern critics point to — public power spent for limited public return. <span style="color:var(--dim)">'+note+'</span>';}
+    else{vd.className='verdict mid pop';vd.innerHTML='<div class="vtitle">⚠ Genuinely Contested</div>Benefit and cost are nearly balanced — reasonable people disagree. Exactly why cases like this end up in court. <span style="color:var(--dim)">'+note+'</span>';}
+  }
+  document.getElementById('t8-cases').querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById('t8-cases').querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      this.classList.add('on');var p=presets[this.dataset.c];ben=p.b;cost=p.c;note=p.note;
+      benEl.value=ben;costEl.value=cost;fill(benEl);fill(costEl);render();
+    });
+  });
+  benEl.addEventListener('input',function(){ben=+this.value;note='Custom scenario — you\'re weighing it yourself.';fill(this);render();});
+  costEl.addEventListener('input',function(){cost=+this.value;note='Custom scenario — you\'re weighing it yourself.';fill(this);render();});
+  fill(benEl);fill(costEl);render();
+})();
+</script>
+
+<!-- ===== SLIDE 32 · DIVIDER: MISUSE ===== -->
+<section class="slide divider" data-title="Use vs Misuse">
+  <div class="bignum">IV</div>
+  <div style="margin-top:auto;margin-bottom:auto">
+    <div class="kicker">Part Four</div>
+    <h2 class="headline h-xl">When Eminent Domain<br>Goes Too Far</h2>
+    <p class="lead" style="max-width:700px;margin-top:20px">The same power that built New London's plan has also been used for projects many see as misuse — where public funds bought limited public good.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 33 · BORDER WALL ===== -->
+<section class="slide" data-title="The Border Wall">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker" style="color:var(--bad)"><span style="background:var(--bad)"></span>Case · The Mexican Border Wall</div>
+  <div class="spread">
+    <div class="col stack" style="flex:1.05">
+      <h2 class="headline h-lg">Taking land for a <span style="color:var(--bad)">wall</span></h2>
+      <p class="lead">The previous administration took private land to build a barrier along the U.S.–Mexico border — a taking justified on grounds of security and privacy.</p>
+      <p class="body">Critics called it <b>inappropriate</b>: it redirected public funds toward a resource with <i>limited benefit</i> for the community, and the government's power looked poorly informed rather than carefully justified.</p>
+    </div>
+    <div class="col">
+      <div class="grid" style="gap:14px">
+        <div class="card" style="border-color:rgba(255,122,150,0.4)"><span class="ico">🏞️</span><h4>UNESCO Land Affected</h4><p>The project disrupted resources tied to a UNESCO‑protected area.</p></div>
+        <div class="card" style="border-color:rgba(255,122,150,0.4)"><span class="ico">🦋</span><h4>Biodiversity Harm</h4><p>Widely criticized for damaging the biodiversity of a protected area.</p></div>
+        <div class="card" style="border-color:rgba(255,122,150,0.4)"><span class="ico">💸</span><h4>Limited Public Benefit</h4><p>Public funds spent on a resource of questionable community value.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 34 · KEYSTONE XL ===== -->
+<section class="slide" data-title="Keystone XL Pipeline">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker" style="color:var(--bad)"><span style="background:var(--bad)"></span>Case · The Keystone XL Pipeline</div>
+  <div class="spread">
+    <div class="col">
+      <div class="card hi" style="padding:28px;border-color:rgba(255,122,150,0.4)">
+        <span class="ico" style="font-size:40px">🛢️</span>
+        <div class="quote" style="font-size:20px;border-color:var(--bad)">Interventions like the Keystone XL pipeline needed to be better informed and more focused on the greater good of the community.<span class="by">— Reflecting Construction Equipment (2021)</span></div>
+      </div>
+    </div>
+    <div class="col stack" style="flex:1.05">
+      <h2 class="headline h-lg">A project later <span style="color:var(--bad)">reversed</span></h2>
+      <p class="lead">The Keystone XL oil pipeline is a second example where the government's initial decision was judged to fall short of the public interest.</p>
+      <p class="body">Like the border wall, it became a project the incoming administration chose to <b>stop</b> — a signal that the original taking wasn't well‑aligned with the greater good.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 35 · REVERSALS ===== -->
+<section class="slide center" data-title="The Reversals">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div style="text-align:center;max-width:940px">
+    <div class="kicker" style="justify-content:center">A Course Correction</div>
+    <h2 class="headline h-lg">When the government <span class="accent">reverses itself</span></h2>
+    <p class="lead" style="margin-top:18px">The current administration moved to <b class="accent2">stop both the border wall and the Keystone XL pipeline</b> — a public acknowledgment that the original decisions needed to be better informed.</p>
+    <div class="grid g2" style="margin-top:28px;text-align:left">
+      <div class="card hi" style="border-color:rgba(255,122,150,0.35)"><span class="ico">🚧</span><h4>Border Wall — Halted</h4><p>Construction stopped; the taking's costs were seen to outweigh its public value.</p></div>
+      <div class="card hi" style="border-color:rgba(255,122,150,0.35)"><span class="ico">🛢️</span><h4>Keystone XL — Cancelled</h4><p>The pipeline was stopped as not serving the greater good of the community.</p></div>
+    </div>
+    <p class="small" style="margin-top:20px">Source: Construction Equipment (2021), <i>Biden to Stop Border Wall, XL Pipeline</i></p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 36 · TOOL 9: CASE SORTER ===== -->
+<section class="slide" data-title="Tool · Case Sorter">
+  <div class="livebadge"><span class="dot"></span>Live Tool · 09</div>
+  <div class="kicker">Interactive Tool 9 of 10</div>
+  <h2 class="headline h-md">Sort the Cases — Use or Misuse?</h2>
+  <div class="tool" style="flex:1;margin-top:10px">
+    <div class="tool-bar"><div class="dots"><i></i><i></i><i></i></div><span class="tt">Judge each taking, then reveal the memo's verdict</span><span class="badge" id="t9-badge">0 / 4 sorted</span></div>
+    <div class="tool-body">
+      <div class="hint"><span class="pt">🗂️</span> For each case, choose <b>Appropriate</b> or <b>Misuse</b>. When all four are set, reveal how the memo saw them.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1" id="t9-cards"></div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:12px">
+        <button class="btn" id="t9-reveal" disabled style="opacity:.5">Reveal the verdict ✦</button>
+        <button class="btn ghost sm" id="t9-reset" style="display:none">Try again ⟲</button>
+        <div id="t9-score" style="font-family:var(--serif);font-size:16px;color:var(--purple-light);margin-left:auto"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.t9card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column}
+.t9card.right{border-color:var(--good);background:var(--good-bg)}
+.t9card.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.t9card .ct{font-family:var(--serif);font-size:17px;color:var(--text);margin-bottom:3px}
+.t9card .cd{font-size:13px;color:var(--dim);line-height:1.45;flex:1}
+.t9btns{display:flex;gap:8px;margin-top:10px}
+.t9btns button{flex:1;font-size:12.5px;font-weight:700;padding:8px;border-radius:8px;cursor:pointer;
+  background:var(--panel);border:1px solid var(--line);color:var(--dim);transition:.15s}
+.t9btns button.pick-app.on{background:var(--good);color:#06301c;border-color:var(--good)}
+.t9btns button.pick-mis.on{background:var(--bad);color:#3a0812;border-color:var(--bad)}
+.t9exp{font-size:12.5px;color:var(--lavender);margin-top:9px;padding-top:9px;border-top:1px solid var(--line);display:none}
+.t9card.revealed .t9exp{display:block}
+</style>
+<script>
+(function(){
+  var cases=[
+    {id:'kelo',t:"🏙️ Kelo Redevelopment",d:"Taking lived‑in homes for an economic redevelopment plan, paying fair value.",ans:'app',exp:"<b>Appropriate (legally).</b> The Supreme Court upheld it 5–4 — it met public use + just compensation. Controversial, but within the government's rights."},
+    {id:'highway',t:"🛣️ Public Highway",d:"Taking parcels to build a state highway that connects communities.",ans:'app',exp:"<b>Appropriate.</b> A textbook public use — broad, direct benefit to everyone, with compensation paid."},
+    {id:'wall',t:"🚧 Border Wall",d:"Taking private ranch land to build a border barrier affecting protected land.",ans:'mis',exp:"<b>Misuse.</b> The memo calls it inappropriate — limited public benefit, UNESCO land affected, biodiversity harmed. Later halted."},
+    {id:'keystone',t:"🛢️ Keystone XL Pipeline",d:"Taking land for an oil pipeline the government later chose to cancel.",ans:'mis',exp:"<b>Misuse.</b> Judged not to serve the greater good and reversed by the current administration."}
+  ];
+  var picks={};
+  var wrap=document.getElementById('t9-cards');
+  cases.forEach(function(c){
+    var el=document.createElement('div');el.className='t9card';el.id='t9-'+c.id;
+    el.innerHTML='<div class="ct">'+c.t+'</div><div class="cd">'+c.d+'</div>'+
+      '<div class="t9btns"><button class="pick-app" data-v="app">✔ Appropriate</button><button class="pick-mis" data-v="mis">✖ Misuse</button></div>'+
+      '<div class="t9exp">'+c.exp+'</div>';
+    wrap.appendChild(el);
+    el.querySelectorAll('.t9btns button').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(el.classList.contains('revealed'))return;
+        el.querySelectorAll('.t9btns button').forEach(function(x){x.classList.remove('on')});
+        this.classList.add('on');picks[c.id]=this.dataset.v;update();
+      });
+    });
+  });
+  var badge=document.getElementById('t9-badge'),reveal=document.getElementById('t9-reveal');
+  var reset=document.getElementById('t9-reset'),score=document.getElementById('t9-score');
+  function update(){
+    var n=Object.keys(picks).length;badge.textContent=n+' / 4 sorted';
+    reveal.disabled=n<4;reveal.style.opacity=n<4?'.5':'1';
+  }
+  reveal.addEventListener('click',function(){
+    var correct=0;
+    cases.forEach(function(c){
+      var el=document.getElementById('t9-'+c.id);el.classList.add('revealed');
+      if(picks[c.id]===c.ans){el.classList.add('right');correct++;}else{el.classList.add('wrong');}
+    });
+    score.textContent='You matched '+correct+' of 4';
+    reveal.style.display='none';reset.style.display='inline-flex';
+  });
+  reset.addEventListener('click',function(){
+    picks={};score.textContent='';
+    cases.forEach(function(c){var el=document.getElementById('t9-'+c.id);el.className='t9card';
+      el.querySelectorAll('.t9btns button').forEach(function(x){x.classList.remove('on')});});
+    reveal.style.display='inline-flex';reset.style.display='none';update();
+  });
+  update();
+})();
+</script>
+
+<!-- ===== SLIDE 37 · TOOL 10: QUIZ ===== -->
+<section class="slide" data-title="Tool · Would It Hold Up? Quiz">
+  <div class="livebadge"><span class="dot"></span>Live Tool · 10</div>
+  <div class="kicker">Interactive Tool 10 of 10</div>
+  <h2 class="headline h-md">Quiz — Would This Taking Hold Up?</h2>
+  <div class="tool" style="flex:1;margin-top:10px">
+    <div class="tool-bar"><div class="dots"><i></i><i></i><i></i></div><span class="tt">Five scenarios. You be the judge.</span><span class="badge" id="t10-badge">Q1 / 5</span></div>
+    <div class="tool-body" style="min-height:0">
+      <div id="t10-quiz" style="display:flex;flex-direction:column;flex:1">
+        <div id="t10-scenario" style="font-size:18px;color:var(--text);line-height:1.5;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px"></div>
+        <div id="t10-options" style="display:flex;flex-direction:column;gap:9px"></div>
+        <div id="t10-feedback" class="verdict" style="margin-top:14px;display:none"></div>
+        <div style="display:flex;align-items:center;margin-top:auto;padding-top:12px;gap:14px">
+          <div id="t10-progress" style="font-family:var(--serif);color:var(--purple-light);font-size:15px">Score: 0</div>
+          <button class="btn" id="t10-next" style="margin-left:auto;display:none">Next question ▶</button>
+        </div>
+      </div>
+      <div id="t10-result" style="display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+        <div id="t10-emoji" style="font-size:56px;margin-bottom:8px"></div>
+        <div id="t10-rtitle" class="headline h-sm" style="margin-bottom:8px"></div>
+        <div id="t10-rmsg" class="body" style="max-width:560px;color:var(--text);font-size:16px"></div>
+        <button class="btn" id="t10-restart" style="margin-top:20px">Take it again ⟲</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var Q=[
+    {s:"A city takes vacant, blighted lots to build a <b>public school</b>, paying owners full market value.",
+     a:'const',exp:"A clear public use with fair compensation — this satisfies <b>both</b> constitutional requirements."},
+    {s:"The government takes a family's home for a highway but pays only <b>60% of market value</b>.",
+     a:'unconst',exp:"The purpose is public, but the payment falls below fair value — it <b>violates the just‑compensation requirement</b> of the Fifth Amendment."},
+    {s:"A city seizes <b>thriving, occupied homes</b> and hands the land to a private developer for economic redevelopment, paying fair value.",
+     a:'contest',exp:"This is essentially <i>Kelo</i> — upheld 5–4, but <b>hotly contested</b> because the land moves to a private party. The public‑use line is genuinely disputed."},
+    {s:"Private ranch land is taken to build a <b>border barrier</b> affecting protected land, with limited public benefit.",
+     a:'contest',exp:"Legally a taking with compensation can proceed — but the memo treats this as <b>misuse</b>: limited benefit, harm to protected land. Deeply contested."},
+    {s:"The government takes land for a public park and <b>refuses to pay the owner anything</b>.",
+     a:'unconst',exp:"No compensation at all — an outright violation of the Fifth Amendment. <b>Unconstitutional</b>, regardless of the public purpose."}
+  ];
+  var opts=[{v:'const',l:'✔ Constitutional'},{v:'contest',l:'⚠ Constitutional but contested'},{v:'unconst',l:'✖ Unconstitutional'}];
+  var i=0,score=0,answered=false;
+  var scen=document.getElementById('t10-scenario'),optWrap=document.getElementById('t10-options');
+  var fb=document.getElementById('t10-feedback'),next=document.getElementById('t10-next');
+  var badge=document.getElementById('t10-badge'),prog=document.getElementById('t10-progress');
+  var quiz=document.getElementById('t10-quiz'),result=document.getElementById('t10-result');
+  function render(){
+    answered=false;badge.textContent='Q'+(i+1)+' / 5';
+    scen.innerHTML=Q[i].s;fb.style.display='none';next.style.display='none';
+    optWrap.innerHTML='';
+    opts.forEach(function(o){
+      var b=document.createElement('button');b.className='opt';b.textContent=o.l;b.style.textAlign='center';
+      b.addEventListener('click',function(){pick(o.v,b);});
+      optWrap.appendChild(b);
+    });
+  }
+  function pick(v,btn){
+    if(answered)return;answered=true;
+    var correct=Q[i].a;
+    optWrap.querySelectorAll('.opt').forEach(function(b){
+      b.style.pointerEvents='none';
+      var isThis=b.textContent===btn.textContent;
+      var thisV=opts[Array.prototype.indexOf.call(optWrap.children,b)].v;
+      if(thisV===correct)b.classList.add('correct');
+      else if(isThis)b.classList.add('wrong');
+    });
+    if(v===correct){score++;fb.className='verdict pass pop';fb.innerHTML='<div class="vtitle">✔ Correct</div>'+Q[i].exp;}
+    else{fb.className='verdict fail pop';fb.innerHTML='<div class="vtitle">Not quite</div>'+Q[i].exp;}
+    fb.style.display='block';prog.textContent='Score: '+score;
+    next.style.display='inline-flex';next.textContent=i===Q.length-1?'See results ✦':'Next question ▶';
+  }
+  next.addEventListener('click',function(){
+    if(i<Q.length-1){i++;render();}else{finish();}
+  });
+  function finish(){
+    quiz.style.display='none';result.style.display='flex';
+    var e=document.getElementById('t10-emoji'),t=document.getElementById('t10-rtitle'),m=document.getElementById('t10-rmsg');
+    if(score>=5){e.textContent='⚖️';t.textContent='Supreme Court Material!';m.innerHTML='A perfect 5 / 5. You\'ve mastered the two‑prong test and the fine line around <i>public use</i>.';}
+    else if(score>=3){e.textContent='📚';t.textContent='Sharp Legal Instincts';m.innerHTML='You scored '+score+' / 5. You\'ve got the core ideas — public use and just compensation — well in hand.';}
+    else{e.textContent='🌱';t.textContent='Case Reopened';m.innerHTML='You scored '+score+' / 5. Flip back through the deck and give it another try — the two requirements are the key.';}
+  }
+  document.getElementById('t10-restart').addEventListener('click',function(){
+    i=0;score=0;prog.textContent='Score: 0';result.style.display='none';quiz.style.display='flex';render();
+  });
+  render();
+})();
+</script>
+
+<!-- ===== SLIDE 38 · DIVIDER: VERDICT ===== -->
+<section class="slide divider" data-title="Good or Bad?">
+  <div class="bignum">V</div>
+  <div style="margin-top:auto;margin-bottom:auto">
+    <div class="kicker">The Conclusion</div>
+    <h2 class="headline h-xl">So — Is It<br>Good or Bad?</h2>
+    <p class="lead" style="max-width:700px;margin-top:20px">Having heard both sides, we can finally answer the question this memo set out to explore.</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 39 · THE VERDICT ===== -->
+<section class="slide" data-title="The Verdict">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker">The Judgment</div>
+  <div class="spread">
+    <div class="col stack" style="flex:1.15">
+      <h2 class="headline h-lg">Neither purely good <span class="accent">nor</span> purely bad</h2>
+      <p class="lead">The government is a <b class="accent2">critical entity</b> in real estate — it regulates operations and ensures legal compliance. Eminent domain, used well, converts private land into public resources that serve the larger community.</p>
+      <p class="body">But the power is only as good as its restraint. <i>Kelo</i> shows it working within the law; the border wall and Keystone XL show it can be poorly informed and reversed. The verdict isn't good <i>or</i> bad — it's <b>conditional.</b></p>
+    </div>
+    <div class="col">
+      <div class="card hi" style="padding:28px;text-align:center">
+        <span class="ico" style="font-size:44px">⚖️</span>
+        <h4 style="font-size:23px;margin-top:6px">A Power With Guardrails</h4>
+        <p style="font-size:16px">Legitimate and often necessary — but justified <b>only</b> when it genuinely serves the greater good and pays a fair price.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 40 · THREE CONDITIONS ===== -->
+<section class="slide" data-title="The Three Conditions">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker" style="justify-content:center">The Standard the Government Must Meet</div>
+  <h2 class="headline h-lg center" style="text-align:center">Three conditions for a taking to be <span class="accent">right</span></h2>
+  <div class="grid g3" style="margin-top:32px;flex:1;align-content:center">
+    <div class="card hi" style="padding:28px"><div class="stat" style="font-size:38px">01</div><h4 style="font-size:21px;margin-top:8px">The Greater Good</h4><p style="font-size:15.5px">The decision must genuinely reflect the greater good of the community — not narrow or private interests.</p></div>
+    <div class="card hi" style="padding:28px"><div class="stat" style="font-size:38px">02</div><h4 style="font-size:21px;margin-top:8px">Necessary &amp; Proper</h4><p style="font-size:15.5px">The taking must be truly necessary and proper — a justified use of public power, not an arbitrary one.</p></div>
+    <div class="card hi" style="padding:28px"><div class="stat" style="font-size:38px">03</div><h4 style="font-size:21px;margin-top:8px">Just Compensation</h4><p style="font-size:15.5px">The owner must receive sufficient compensation that matches the value of the private property taken.</p></div>
+  </div>
+  <div class="hint" style="margin-top:22px;border-style:solid;justify-content:center;align-self:center"><span class="pt">✅</span> Meet all three, and the government's involvement in real estate is a <b>force for good.</b></div>
+</section>
+
+<!-- ===== SLIDE 41 · KEY TAKEAWAYS ===== -->
+<section class="slide" data-title="Key Takeaways">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker">In Summary</div>
+  <h2 class="headline h-lg">Five things to remember</h2>
+  <div class="spread" style="margin-top:6px">
+    <div class="col">
+      <ul class="check">
+        <li><b>Government is essential</b> in real estate — it provides, regulates, and intervenes for the community.</li>
+        <li><b>Eminent domain</b> lets it convert private land into public resources for the greater good.</li>
+        <li><b>Two constitutional tests</b> gate every taking: necessary &amp; proper, and just compensation.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <ul class="check">
+        <li><b><i>Kelo</i> upheld the power</b> (5–4) — but left the "public use" line genuinely contested.</li>
+        <li><b>The border wall &amp; Keystone XL</b> show the power can be misused, and reversed.</li>
+      </ul>
+      <div class="card hi" style="margin-top:18px;padding:20px">
+        <p style="font-size:15.5px;color:var(--text)"><b class="accent">Bottom line:</b> the government's role is good <i>when</i> it serves the greater good and pays fairly — and questionable when it doesn't.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 42 · REFERENCES ===== -->
+<section class="slide" data-title="References">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="kicker">Sources</div>
+  <h2 class="headline h-lg">References</h2>
+  <ul class="refs" style="margin-top:18px">
+    <li><span class="rn">1</span>Block, W. E., &amp; Block, W. E. (2019). Debate on eminent domain. <em>Property Rights: The Argument for Privatization</em>, pp. 335–363.</li>
+    <li><span class="rn">2</span>Construction Equipment. (2021). <em>Biden to Stop Border Wall, XL Pipeline.</em> Retrieved from constructionequipment.com/home/news/10758066</li>
+    <li><span class="rn">3</span>LexisNexis. (2023). <em>Kelo v. City of New London — 545 U.S. 469, 125 S. Ct. 2655 (2005).</em> Retrieved from lexisnexis.com</li>
+  </ul>
+  <div class="pill-row" style="margin-top:auto;padding-top:18px">
+    <span class="pill">📄 FIRE 378 · Real Estate</span>
+    <span class="pill">✍️ Naomie Bambara</span>
+    <span class="pill">🏫 St. Cloud State University</span>
+    <span class="pill">🗓️ February 2, 2023</span>
+  </div>
+</section>
+
+<!-- ===== SLIDE 43 · CLOSING ===== -->
+<section class="slide center" data-title="Thank You">
+  <span class="corner tl"></span><span class="corner br"></span>
+  <div style="text-align:center">
+    <div class="tag" style="margin-bottom:24px">FIRE 378 · Live Demo Presentation</div>
+    <h2 class="headline h-xl">Thank&nbsp;You</h2>
+    <p class="lead" style="max-width:720px;margin:18px auto 0">Government involvement in real estate isn't simply good or bad — it's a powerful tool that earns its legitimacy through the <span class="accent">greater good</span>, careful necessity, and <span class="accent">fair compensation</span>.</p>
+    <div style="width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--purple),transparent);margin:30px auto 24px"></div>
+    <p class="body" style="font-family:var(--serif);font-size:19px;color:var(--lavender)">Naomie Bambara &nbsp;·&nbsp; St. Cloud State University</p>
+    <p class="small" style="margin-top:20px;color:var(--purple-light)">↩ Use the ← → arrows to revisit any of the 10 interactive tools</p>
+  </div>
+</section>
+
+    <!-- ===== NAV CHROME (inside scaled canvas) ===== -->
+    <div id="chrome">
+      <div class="brandmark">Government &amp; Real Estate · <b>Eminent Domain</b></div>
+      <div class="navctl">
+        <div class="navbtn" id="btnPrev" title="Previous (←)">‹</div>
+        <div class="counter"><b id="curNum">1</b> / <span id="totNum">43</span></div>
+        <div class="navbtn" id="btnNext" title="Next (→)">›</div>
+      </div>
+    </div>
+
+  </div><!-- /#deck -->
+</div><!-- /#stage -->
+
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var fill=document.getElementById('topfill');
+  var curNum=document.getElementById('curNum'),totNum=document.getElementById('totNum');
+  var idx=0;
+  totNum.textContent=slides.length;
+
+  function scale(){
+    var pad=0;
+    var s=Math.min((window.innerWidth-pad)/1280,(window.innerHeight-pad)/720);
+    deck.style.transform='scale('+s+')';
+  }
+  window.addEventListener('resize',scale);scale();
+
+  function go(n){
+    idx=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,i){s.classList.toggle('active',i===idx);});
+    curNum.textContent=idx+1;
+    fill.style.width=((idx)/(slides.length-1)*100)+'%';
+  }
+  function next(){go(idx+1);}
+  function prev(){go(idx-1);}
+
+  document.getElementById('btnNext').addEventListener('click',next);
+  document.getElementById('btnPrev').addEventListener('click',prev);
+
+  document.addEventListener('keydown',function(e){
+    var t=e.target,tag=t&&t.tagName;
+    // let sliders / inputs use arrow keys internally without changing slides
+    if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();next();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}
+    else if(e.key==='Home'){e.preventDefault();go(0);}
+    else if(e.key==='End'){e.preventDefault();go(slides.length-1);}
+  });
+
+  // basic swipe support (touch devices)
+  var sx=null;
+  document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>60){dx<0?next():prev();}sx=null;
+  },{passive:true});
+
+  go(0);
+})();
+</script>
+</body>
+</html>
